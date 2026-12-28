@@ -1,0 +1,80 @@
+{
+  "version": 5,
+  "texts": [
+    {
+      "id": "hanuman_chalisa",
+      "title": "श्री हनुमान चालीसा",
+      "titleEn": "Shri Hanuman Chalisa",
+      "subtitle": "गोस्वामी तुलसीदास कृत",
+      "subtitleEn": "Goswami Tulsidas • Hindi Text",
+      "category": "चालीसा",
+      "categoryEn": "Chalisa",
+      "summary": "२ दोहे • ४० चौपाई • १ दोहा",
+      "summaryEn": "2 Dohas • 40 Chaupais • 1 Doha",
+      "type": "paath",
+      "silhouette": "gada",
+      "assetFile": "texts/hanuman_chalisa.json",
+      "available": true
+    },
+    {
+      "id": "bajrang_baan",
+      "title": "श्री बजरंग बाण",
+      "titleEn": "Shri Bajrang Baan",
+      "subtitle": "संकट मोचन पाठ",
+      "subtitleEn": "Sacred Prayer • Hindi Text",
+      "category": "स्तोत्र",
+      "categoryEn": "Stotra",
+      "summary": "१ दोहा • ३२ चौपाई • १ दोहा",
+      "summaryEn": "1 Doha • 32 Chaupais • 1 Doha",
+      "type": "paath",
+      "silhouette": "bow_gada",
+      "assetFile": "texts/bajrang_baan.json",
+      "available": true
+    },
+    {
+      "id": "bhagavad_gita",
+      "title": "श्रीमद्भगवद्गीता",
+      "titleEn": "Shrimad Bhagavad Gita",
+      "subtitle": "संस्कृत • हिन्दी • अंग्रेज़ी • गुजराती",
+      "subtitleEn": "Sanskrit • Hindi • English • Gujarati",
+      "category": "ग्रंथ",
+      "categoryEn": "Scripture",
+      "summary": "१८ अध्याय • ७०१ श्लोक",
+      "summaryEn": "18 Chapters • 701 Verses",
+      "type": "gita",
+      "silhouette": "gita",
+      "assetFile": "texts/gita/chapters.json",
+      "available": true
+    },
+    {
+      "id": "mahabharata_bori",
+      "title": "महाभारत",
+      "titleEn": "Mahabharata",
+      "subtitle": "BORI संस्कृत + KMG अंग्रेज़ी (1883)",
+      "subtitleEn": "BORI Sanskrit + KMG English (1883)",
+      "category": "इतिहास",
+      "categoryEn": "Epic",
+      "summary": "१८ पर्व • प्रामाणिक + सार्वजनिक डोमेन",
+      "summaryEn": "18 Parvas • Critical + Public Domain",
+      "type": "mahabharata",
+      "silhouette": "mahabharata",
+      "assetFile": "texts/mahabharata/index.json",
+      "available": true
+    },
+    {
+      "id": "purana_hub",
+      "title": "पुराण संग्रह",
+      "titleEn": "Puranas",
+      "subtitle": "१३ महापुराण • संस्कृत (+ ३ अंग्रेज़ी सहित)",
+      "subtitleEn": "13 Mahapuranas • Sanskrit (+ 3 English)",
+      "category": "पुराण",
+      "categoryEn": "Puranas",
+      "summary": "विष्णु, भागवत, गरुड, अग्नि, शिव व अन्य",
+      "summaryEn": "Vishnu, Bhagavata, Garuda, Agni, Shiva & more",
+      "type": "purana_hub",
+      "silhouette": "vishnu",
+      "assetFile": "texts/puranas/catalog.json",
+      "available": true
+    }
+  ]
+}

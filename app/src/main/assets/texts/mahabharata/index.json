@@ -1,0 +1,208 @@
+{
+  "titleHi": "महाभारत (बो.ओ.री. संस्करण)",
+  "titleEn": "Mahabharata (BORI CE)",
+  "attributionEn": "BORI Critical Edition • Digital text: John Smith / Muneo Tokunaga via DharmicData (ODbL). Sanskrit + ISO 15919 Roman.",
+  "attributionHi": "भंडारकर प्राच्य विद्या शोध संस्थान (BORI) प्रामाणिक संस्करण • डिजिटल पाठ: John Smith / Muneo Tokunaga (DharmicData, ODbL)। मूल संस्कृत + रोमन लिप्यंतरण।",
+  "totalChapters": 1995,
+  "totalShlokas": 73816,
+  "parvas": [
+    {
+      "parva": 1,
+      "numeral": "१",
+      "nameSa": "आदिपर्व",
+      "nameEn": "Adi Parva",
+      "meaningEn": "The Book of the Beginning",
+      "meaningHi": "आरंभ का पर्व",
+      "chaptersCount": 225,
+      "shlokasCount": 7197,
+      "assetFile": "texts/mahabharata/p01.json"
+    },
+    {
+      "parva": 2,
+      "numeral": "२",
+      "nameSa": "सभापर्व",
+      "nameEn": "Sabha Parva",
+      "meaningEn": "The Book of the Assembly Hall",
+      "meaningHi": "सभा का पर्व",
+      "chaptersCount": 72,
+      "shlokasCount": 2390,
+      "assetFile": "texts/mahabharata/p02.json"
+    },
+    {
+      "parva": 3,
+      "numeral": "३",
+      "nameSa": "आरण्यकपर्व",
+      "nameEn": "Aranyaka Parva",
+      "meaningEn": "The Book of the Forest",
+      "meaningHi": "वनवास का पर्व",
+      "chaptersCount": 299,
+      "shlokasCount": 10316,
+      "assetFile": "texts/mahabharata/p03.json"
+    },
+    {
+      "parva": 4,
+      "numeral": "४",
+      "nameSa": "विराटपर्व",
+      "nameEn": "Virata Parva",
+      "meaningEn": "The Book of Virata",
+      "meaningHi": "अज्ञातवास का पर्व",
+      "chaptersCount": 67,
+      "shlokasCount": 1824,
+      "assetFile": "texts/mahabharata/p04.json"
+    },
+    {
+      "parva": 5,
+      "numeral": "५",
+      "nameSa": "उद्योगपर्व",
+      "nameEn": "Udyoga Parva",
+      "meaningEn": "The Book of the Effort",
+      "meaningHi": "प्रयत्न एवं संधि का पर्व",
+      "chaptersCount": 197,
+      "shlokasCount": 6063,
+      "assetFile": "texts/mahabharata/p05.json"
+    },
+    {
+      "parva": 6,
+      "numeral": "६",
+      "nameSa": "भीष्मपर्व",
+      "nameEn": "Bhishma Parva",
+      "meaningEn": "The Book of Bhishma",
+      "meaningHi": "भीष्म पर्व (गीता सहित)",
+      "chaptersCount": 117,
+      "shlokasCount": 5406,
+      "assetFile": "texts/mahabharata/p06.json"
+    },
+    {
+      "parva": 7,
+      "numeral": "७",
+      "nameSa": "द्रोणपर्व",
+      "nameEn": "Drona Parva",
+      "meaningEn": "The Book of Drona",
+      "meaningHi": "द्रोणाचार्य पर्व",
+      "chaptersCount": 173,
+      "shlokasCount": 8152,
+      "assetFile": "texts/mahabharata/p07.json"
+    },
+    {
+      "parva": 8,
+      "numeral": "८",
+      "nameSa": "कर्णपर्व",
+      "nameEn": "Karna Parva",
+      "meaningEn": "The Book of Karna",
+      "meaningHi": "कर्ण पर्व",
+      "chaptersCount": 69,
+      "shlokasCount": 3871,
+      "assetFile": "texts/mahabharata/p08.json"
+    },
+    {
+      "parva": 9,
+      "numeral": "९",
+      "nameSa": "शल्यपर्व",
+      "nameEn": "Shalya Parva",
+      "meaningEn": "The Book of Shalya",
+      "meaningHi": "शल्य पर्व",
+      "chaptersCount": 64,
+      "shlokasCount": 3315,
+      "assetFile": "texts/mahabharata/p09.json"
+    },
+    {
+      "parva": 10,
+      "numeral": "१०",
+      "nameSa": "सौप्तिकपर्व",
+      "nameEn": "Sauptika Parva",
+      "meaningEn": "The Book of the Sleeping Warriors",
+      "meaningHi": "रात्रि युद्ध पर्व",
+      "chaptersCount": 18,
+      "shlokasCount": 772,
+      "assetFile": "texts/mahabharata/p10.json"
+    },
+    {
+      "parva": 11,
+      "numeral": "११",
+      "nameSa": "स्त्रीपर्व",
+      "nameEn": "Stri Parva",
+      "meaningEn": "The Book of the Women",
+      "meaningHi": "विलाप एवं स्त्री पर्व",
+      "chaptersCount": 27,
+      "shlokasCount": 730,
+      "assetFile": "texts/mahabharata/p11.json"
+    },
+    {
+      "parva": 12,
+      "numeral": "१२",
+      "nameSa": "शान्तिपर्व",
+      "nameEn": "Shanti Parva",
+      "meaningEn": "The Book of Peace",
+      "meaningHi": "शान्ति एवं राजधर्म पर्व",
+      "chaptersCount": 353,
+      "shlokasCount": 12866,
+      "assetFile": "texts/mahabharata/p12.json"
+    },
+    {
+      "parva": 13,
+      "numeral": "१३",
+      "nameSa": "अनुशासनपर्व",
+      "nameEn": "Anushasana Parva",
+      "meaningEn": "The Book of Instructions",
+      "meaningHi": "धर्मोपदेश पर्व",
+      "chaptersCount": 154,
+      "shlokasCount": 6536,
+      "assetFile": "texts/mahabharata/p13.json"
+    },
+    {
+      "parva": 14,
+      "numeral": "१४",
+      "nameSa": "आश्वमेधिकपर्व",
+      "nameEn": "Ashvamedhika Parva",
+      "meaningEn": "The Book of the Horse Sacrifice",
+      "meaningHi": "अश्वमेध यज्ञ पर्व",
+      "chaptersCount": 96,
+      "shlokasCount": 2743,
+      "assetFile": "texts/mahabharata/p14.json"
+    },
+    {
+      "parva": 15,
+      "numeral": "१५",
+      "nameSa": "आश्रमवासिकपर्व",
+      "nameEn": "Ashramavasika Parva",
+      "meaningEn": "The Book of the Hermitage",
+      "meaningHi": "वनप्रस्थान पर्व",
+      "chaptersCount": 47,
+      "shlokasCount": 1062,
+      "assetFile": "texts/mahabharata/p15.json"
+    },
+    {
+      "parva": 16,
+      "numeral": "१६",
+      "nameSa": "मौसलपर्व",
+      "nameEn": "Mausala Parva",
+      "meaningEn": "The Book of the Clubs",
+      "meaningHi": "यदुकुल संहार पर्व",
+      "chaptersCount": 9,
+      "shlokasCount": 273,
+      "assetFile": "texts/mahabharata/p16.json"
+    },
+    {
+      "parva": 17,
+      "numeral": "१७",
+      "nameSa": "महाप्रस्थानिकपर्व",
+      "nameEn": "Mahaprasthanika Parva",
+      "meaningEn": "The Book of the Great Journey",
+      "meaningHi": "महाप्रस्थान पर्व",
+      "chaptersCount": 3,
+      "shlokasCount": 106,
+      "assetFile": "texts/mahabharata/p17.json"
+    },
+    {
+      "parva": 18,
+      "numeral": "१८",
+      "nameSa": "स्वर्गारोहणपर्व",
+      "nameEn": "Svargarohana Parva",
+      "meaningEn": "The Book of Ascent to Heaven",
+      "meaningHi": "स्वर्गारोहण पर्व",
+      "chaptersCount": 5,
+      "shlokasCount": 194,
+      "assetFile": "texts/mahabharata/p18.json"
+    }
+  ]
+}

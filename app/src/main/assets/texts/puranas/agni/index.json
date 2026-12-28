@@ -1,0 +1,30 @@
+{
+  "id": "agni",
+  "titleHi": "अग्नि पुराण",
+  "titleEn": "Agni Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 387,
+  "totalShlokas": 11246,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "अग्नि पुराण (मूल)",
+      "nameEn": "Agni Purana (Ch. 1–381)",
+      "chaptersCount": 381,
+      "shlokasCount": 11018,
+      "assetFile": "texts/puranas/agni/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "परिशिष्ट",
+      "nameEn": "Appendix (Ch. 1–6)",
+      "chaptersCount": 6,
+      "shlokasCount": 228,
+      "assetFile": "texts/puranas/agni/b02.json"
+    }
+  ]
+}

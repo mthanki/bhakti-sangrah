@@ -1,0 +1,19 @@
+{
+  "titleHi": "मार्कण्डेय पुराण",
+  "titleEn": "Markandeya Purana",
+  "attributionEn": "English translation: F. Eden Pargiter (1904, Public Domain, Bibliotheca Indica) via WisdomLib. Chapter-level prose (not verse-by-verse).",
+  "attributionHi": "अंग्रेज़ी अनुवाद: एफ. ई. पारगिटर (1904, सार्वजनिक डोमेन) — WisdomLib। यह अध्याय-वार गद्य अनुवाद है (श्लोक-वार नहीं)।",
+  "totalChapters": 137,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "सम्पूर्ण सर्ग (Pargiter)",
+      "nameEn": "All Cantos (F. E. Pargiter)",
+      "meaningHi": "अंग्रेज़ी गद्य (एफ. ई. पारगिटर, 1904)",
+      "meaningEn": "English Prose (F. E. Pargiter, 1904 PD)",
+      "chaptersCount": 137,
+      "assetFile": "texts/puranas_en/markandeya/b01.json"
+    }
+  ]
+}

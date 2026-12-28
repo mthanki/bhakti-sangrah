@@ -1,0 +1,19 @@
+{
+  "titleHi": "गरुड पुराण",
+  "titleEn": "Garuda Purana",
+  "attributionEn": "English translation: Manmatha Nath Dutt (1908, Public Domain) via WisdomLib. Chapter-level prose (not verse-by-verse).",
+  "attributionHi": "अंग्रेज़ी अनुवाद: मन्मथनाथ दत्त (1908, सार्वजनिक डोमेन) — WisdomLib। यह अध्याय-वार गद्य अनुवाद है (श्लोक-वार नहीं)।",
+  "totalChapters": 248,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "आचार काण्ड (Agastya Samhita)",
+      "nameEn": "Agastya Samhita (M. N. Dutt)",
+      "meaningHi": "अंग्रेज़ी गद्य (मन्मथनाथ दत्त, 1908)",
+      "meaningEn": "English Prose (M. N. Dutt, 1908 PD)",
+      "chaptersCount": 248,
+      "assetFile": "texts/puranas_en/garuda/b01.json"
+    }
+  ]
+}

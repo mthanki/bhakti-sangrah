@@ -1,0 +1,153 @@
+{
+  "titleEn": "Mahabharata — English (K. M. Ganguli, 1883–1896)",
+  "titleHi": "महाभारत — अंग्रेज़ी अनुवाद (किसारी मोहन गांगुली, 1883–1896)",
+  "noteEn": "Public domain prose translation (Project Gutenberg via sloka-texts). Follows Vulgate/Nilakantha section numbering, which differs slightly from BORI CE.",
+  "noteHi": "सार्वजनिक डोमेन गद्य अनुवाद (1883–1896)। यह पारंपरिक/नीलकंठ क्रम का अनुसरण करता है (BORI संस्करण की संख्या से थोड़ा भिन्न)।",
+  "totalSections": 2107,
+  "parvas": [
+    {
+      "parva": 1,
+      "numeral": "१",
+      "nameSa": "आदिपर्व",
+      "nameEn": "Adi Parva",
+      "sectionsCount": 235,
+      "assetFile": "texts/mbh_en/e01.json"
+    },
+    {
+      "parva": 2,
+      "numeral": "२",
+      "nameSa": "सभापर्व",
+      "nameEn": "Sabha Parva",
+      "sectionsCount": 79,
+      "assetFile": "texts/mbh_en/e02.json"
+    },
+    {
+      "parva": 3,
+      "numeral": "३",
+      "nameSa": "वनपर्व",
+      "nameEn": "Vana Parva",
+      "sectionsCount": 313,
+      "assetFile": "texts/mbh_en/e03.json"
+    },
+    {
+      "parva": 4,
+      "numeral": "४",
+      "nameSa": "विराटपर्व",
+      "nameEn": "Virata Parva",
+      "sectionsCount": 72,
+      "assetFile": "texts/mbh_en/e04.json"
+    },
+    {
+      "parva": 5,
+      "numeral": "५",
+      "nameSa": "उद्योगपर्व",
+      "nameEn": "Udyoga Parva",
+      "sectionsCount": 199,
+      "assetFile": "texts/mbh_en/e05.json"
+    },
+    {
+      "parva": 6,
+      "numeral": "६",
+      "nameSa": "भीष्मपर्व",
+      "nameEn": "Bhishma Parva",
+      "sectionsCount": 124,
+      "assetFile": "texts/mbh_en/e06.json"
+    },
+    {
+      "parva": 7,
+      "numeral": "७",
+      "nameSa": "द्रोणपर्व",
+      "nameEn": "Drona Parva",
+      "sectionsCount": 200,
+      "assetFile": "texts/mbh_en/e07.json"
+    },
+    {
+      "parva": 8,
+      "numeral": "८",
+      "nameSa": "कर्णपर्व",
+      "nameEn": "Karna Parva",
+      "sectionsCount": 96,
+      "assetFile": "texts/mbh_en/e08.json"
+    },
+    {
+      "parva": 9,
+      "numeral": "९",
+      "nameSa": "शल्यपर्व",
+      "nameEn": "Shalya Parva",
+      "sectionsCount": 65,
+      "assetFile": "texts/mbh_en/e09.json"
+    },
+    {
+      "parva": 10,
+      "numeral": "१०",
+      "nameSa": "सौप्तिकपर्व",
+      "nameEn": "Sauptika Parva",
+      "sectionsCount": 18,
+      "assetFile": "texts/mbh_en/e10.json"
+    },
+    {
+      "parva": 11,
+      "numeral": "११",
+      "nameSa": "स्त्रीपर्व",
+      "nameEn": "Stri Parva",
+      "sectionsCount": 27,
+      "assetFile": "texts/mbh_en/e11.json"
+    },
+    {
+      "parva": 12,
+      "numeral": "१२",
+      "nameSa": "शान्तिपर्व",
+      "nameEn": "Shanti Parva",
+      "sectionsCount": 363,
+      "assetFile": "texts/mbh_en/e12.json"
+    },
+    {
+      "parva": 13,
+      "numeral": "१३",
+      "nameSa": "अनुशासनपर्व",
+      "nameEn": "Anushasana Parva",
+      "sectionsCount": 168,
+      "assetFile": "texts/mbh_en/e13.json"
+    },
+    {
+      "parva": 14,
+      "numeral": "१४",
+      "nameSa": "आश्वमेधिकपर्व",
+      "nameEn": "Ashvamedhika Parva",
+      "sectionsCount": 92,
+      "assetFile": "texts/mbh_en/e14.json"
+    },
+    {
+      "parva": 15,
+      "numeral": "१५",
+      "nameSa": "आश्रमवासिकपर्व",
+      "nameEn": "Ashramavasika Parva",
+      "sectionsCount": 39,
+      "assetFile": "texts/mbh_en/e15.json"
+    },
+    {
+      "parva": 16,
+      "numeral": "१६",
+      "nameSa": "मौसलपर्व",
+      "nameEn": "Mausala Parva",
+      "sectionsCount": 8,
+      "assetFile": "texts/mbh_en/e16.json"
+    },
+    {
+      "parva": 17,
+      "numeral": "१७",
+      "nameSa": "महाप्रास्थानिकपर्व",
+      "nameEn": "Mahaprasthanika Parva",
+      "sectionsCount": 3,
+      "assetFile": "texts/mbh_en/e17.json"
+    },
+    {
+      "parva": 18,
+      "numeral": "१८",
+      "nameSa": "स्वर्गारोहणपर्व",
+      "nameEn": "Svargarohana Parva",
+      "sectionsCount": 6,
+      "assetFile": "texts/mbh_en/e18.json"
+    }
+  ]
+}

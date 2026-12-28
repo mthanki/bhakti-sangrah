@@ -1,0 +1,39 @@
+{
+  "id": "brahmanda",
+  "titleHi": "ब्रह्माण्ड पुराण",
+  "titleEn": "Brahmanda Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 156,
+  "totalShlokas": 13748,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "पूर्व भाग",
+      "nameEn": "Purva Bhaga (Part I)",
+      "chaptersCount": 38,
+      "shlokasCount": 3783,
+      "assetFile": "texts/puranas/brahmanda/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "मध्य भाग",
+      "nameEn": "Madhya Bhaga (Part II)",
+      "chaptersCount": 74,
+      "shlokasCount": 5790,
+      "assetFile": "texts/puranas/brahmanda/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "उत्तर भाग",
+      "nameEn": "Uttara Bhaga (Part III)",
+      "chaptersCount": 44,
+      "shlokasCount": 4175,
+      "assetFile": "texts/puranas/brahmanda/b03.json"
+    }
+  ]
+}

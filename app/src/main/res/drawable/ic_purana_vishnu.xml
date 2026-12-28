@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Subtle halo ring -->
+    <path android:fillColor="#26FFD68A" android:pathData="M24,6 A18,18 0 1,1 23.99,6 Z" />
+    <!-- Sacred Shankha (Conch) -->
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,9 C21,12 16,18 15,26 C14.3,31.5 17.5,37 24,39 C30.5,37 33.7,31.5 33,26 C32,18 27,12 24,9 Z" />
+    <path android:fillColor="#FFE8B86A" android:pathData="M24,11 C22,14 19,19 18.8,25 C18.5,29.5 21,34 24,36.5 L24,11 Z" />
+    <path android:strokeColor="#FF8A3D12" android:strokeWidth="1.5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M18,21 C22,22 26,22 30,21 M16.5,26.5 C21.5,28 26.5,28 31.5,26.5 M18.5,32 C22,33.5 26,33.5 29.5,32" />
+    <path android:fillColor="#FFD97B2E" android:pathData="M24,9 L26,12.5 L22,12.5 Z" />
+</vector>

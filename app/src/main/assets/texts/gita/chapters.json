@@ -1,0 +1,207 @@
+{
+  "titleHi": "श्रीमद्भगवद्गीता",
+  "titleEn": "Shrimad Bhagavad Gita",
+  "attributionEn": "Hindi: Swami Tejomayananda • English: Swami Sivananda (vedicscriptures, GPL-3.0) • Gujarati: Gitadhvani (Kishorlal Mashruwala)",
+  "attributionHi": "हिन्दी: स्वामी तेजोमयानंद • अंग्रेज़ी: स्वामी शिवानंद (vedicscriptures, GPL-3.0) • गुजराती: गीताध्वनि (किशोरलाल मशरूवाला)",
+  "totalVerses": 701,
+  "chapters": [
+    {
+      "chapter": 1,
+      "numeral": "१",
+      "versesCount": 47,
+      "nameSa": "अर्जुनविषादयोग",
+      "nameEn": "Arjuna Visada Yoga",
+      "meaningEn": "Arjuna's Dilemma",
+      "meaningHi": "अर्जुन विषाद योग",
+      "nameGu": "અર્જુનનો ખેદ",
+      "assetFile": "texts/gita/ch_01.json"
+    },
+    {
+      "chapter": 2,
+      "numeral": "२",
+      "versesCount": 72,
+      "nameSa": "सांख्ययोग",
+      "nameEn": "Sankhya Yoga",
+      "meaningEn": "Transcendental Knowledge",
+      "meaningHi": "गीता का सार",
+      "nameGu": "જ્ઞાન અને યોગનું તત્ત્વ",
+      "assetFile": "texts/gita/ch_02.json"
+    },
+    {
+      "chapter": 3,
+      "numeral": "३",
+      "versesCount": 43,
+      "nameSa": "कर्मयोग",
+      "nameEn": "Karma Yoga",
+      "meaningEn": "Path of Selfless Service",
+      "meaningHi": "कर्मयोग",
+      "nameGu": "કર્મયોગ",
+      "assetFile": "texts/gita/ch_03.json"
+    },
+    {
+      "chapter": 4,
+      "numeral": "४",
+      "versesCount": 42,
+      "nameSa": "ज्ञानकर्मसंन्यासयोग",
+      "nameEn": "Jnana Karma Sanyasa Yoga",
+      "meaningEn": "Path of Knowledge and the Disciplines of Action",
+      "meaningHi": "दिव्य ज्ञान",
+      "nameGu": "જ્ઞાન-કર્મ-સંન્યાસયોગ",
+      "assetFile": "texts/gita/ch_04.json"
+    },
+    {
+      "chapter": 5,
+      "numeral": "५",
+      "versesCount": 29,
+      "nameSa": "कर्मसंन्यासयोग",
+      "nameEn": "Karma Sanyasa Yoga",
+      "meaningEn": "Path of Renunciation",
+      "meaningHi": "कर्मयोग-कृष्णभावनाभावित कर्म",
+      "nameGu": "કર્મસંન્યાસયોગ",
+      "assetFile": "texts/gita/ch_05.json"
+    },
+    {
+      "chapter": 6,
+      "numeral": "६",
+      "versesCount": 47,
+      "nameSa": "ध्यानयोग",
+      "nameEn": "Dhyana Yoga",
+      "meaningEn": "Path of Meditation",
+      "meaningHi": "ध्यानयोग",
+      "nameGu": "ધ્યાનયોગ",
+      "assetFile": "texts/gita/ch_06.json"
+    },
+    {
+      "chapter": 7,
+      "numeral": "७",
+      "versesCount": 30,
+      "nameSa": "ज्ञानविज्ञानयोग",
+      "nameEn": "Gyaan Vigyana Yoga",
+      "meaningEn": "Self-Knowledge and Enlightenment",
+      "meaningHi": "भगवद्ज्ञान",
+      "nameGu": "જ્ઞાન-વિજ્ઞાનયોગ",
+      "assetFile": "texts/gita/ch_07.json"
+    },
+    {
+      "chapter": 8,
+      "numeral": "८",
+      "versesCount": 28,
+      "nameSa": "अक्षरब्रह्मयोग",
+      "nameEn": "Akshara Brahma Yoga",
+      "meaningEn": "Path of the Eternal God",
+      "meaningHi": "भगवत्प्राप्ति",
+      "nameGu": "અક્ષરબ્રહ્મયોગ",
+      "assetFile": "texts/gita/ch_08.json"
+    },
+    {
+      "chapter": 9,
+      "numeral": "९",
+      "versesCount": 34,
+      "nameSa": "राजविद्याराजगुह्ययोग",
+      "nameEn": "Raja Vidya Yoga",
+      "meaningEn": "Yoga through the King of Sciences",
+      "meaningHi": "परम गुह्य ज्ञान",
+      "nameGu": "રાજવિદ્યા-રાજગુહ્યયોગ",
+      "assetFile": "texts/gita/ch_09.json"
+    },
+    {
+      "chapter": 10,
+      "numeral": "१०",
+      "versesCount": 42,
+      "nameSa": "विभूतियोग",
+      "nameEn": "Vibhooti Yoga",
+      "meaningEn": "Yoga through Appreciating the Infinite Opulences of God",
+      "meaningHi": "श्री भगवान् का ऐश्वर्य",
+      "nameGu": "વિભૂતિયોગ",
+      "assetFile": "texts/gita/ch_10.json"
+    },
+    {
+      "chapter": 11,
+      "numeral": "११",
+      "versesCount": 55,
+      "nameSa": "विश्वरूपदर्शनयोग",
+      "nameEn": "Vishwaroopa Darshana Yoga",
+      "meaningEn": "Yoga through Beholding the Cosmic Form of God",
+      "meaningHi": "विराट रूप",
+      "nameGu": "વિરાટદર્શન",
+      "assetFile": "texts/gita/ch_11.json"
+    },
+    {
+      "chapter": 12,
+      "numeral": "१२",
+      "versesCount": 20,
+      "nameSa": "भक्तियोग",
+      "nameEn": "Bhakti Yoga",
+      "meaningEn": "The Yoga of Devotion",
+      "meaningHi": "भक्तियोग",
+      "nameGu": "ભક્તિયોગ",
+      "assetFile": "texts/gita/ch_12.json"
+    },
+    {
+      "chapter": 13,
+      "numeral": "१३",
+      "versesCount": 35,
+      "nameSa": "क्षेत्र-क्षेत्रज्ञविभागयोग",
+      "nameEn": "Ksetra Ksetrajna Vibhaaga Yoga",
+      "meaningEn": "Yoga through Distinguishing the Field and the Knower of the Field",
+      "meaningHi": "प्रकृति, पुरुष तथा चेतना",
+      "nameGu": "ક્ષેત્ર-ક્ષેત્રજ્ઞવિભાગયોગ",
+      "assetFile": "texts/gita/ch_13.json"
+    },
+    {
+      "chapter": 14,
+      "numeral": "१४",
+      "versesCount": 27,
+      "nameSa": "गुणत्रयविभागयोग",
+      "nameEn": "Gunatraya Vibhaga Yoga",
+      "meaningEn": "Yoga through Understanding the Three Modes of Material Nature",
+      "meaningHi": "प्रकृति के तीन गुण",
+      "nameGu": "ત્રિગુણ નિરૂપણ",
+      "assetFile": "texts/gita/ch_14.json"
+    },
+    {
+      "chapter": 15,
+      "numeral": "१५",
+      "versesCount": 20,
+      "nameSa": "पुरुषोत्तमयोग",
+      "nameEn": "Purushottama Yoga",
+      "meaningEn": "The Yoga of the Supreme Divine Personality",
+      "meaningHi": "पुरुषोत्तम योग",
+      "nameGu": "પુરુષોત્તમ સ્વરૂપ",
+      "assetFile": "texts/gita/ch_15.json"
+    },
+    {
+      "chapter": 16,
+      "numeral": "१६",
+      "versesCount": 24,
+      "nameSa": "दैवासुरसम्पद्विभागयोग",
+      "nameEn": "Daivasura Sampad Vibhaga Yoga",
+      "meaningEn": "Yoga through Discerning the Divine and Demoniac Natures",
+      "meaningHi": "दैवी तथा आसुरी स्वभाव",
+      "nameGu": "દૈવી અને આસુરી સંપત્તિ",
+      "assetFile": "texts/gita/ch_16.json"
+    },
+    {
+      "chapter": 17,
+      "numeral": "१७",
+      "versesCount": 28,
+      "nameSa": "श्रद्धात्रयविभागयोग",
+      "nameEn": "Sraddhatraya Vibhaga Yoga",
+      "meaningEn": "Yoga through Discerning the Three Divisions of Faith",
+      "meaningHi": "श्रद्धा के विभाग",
+      "nameGu": "ગુણથી ક્રિયાઓના ભેદ",
+      "assetFile": "texts/gita/ch_17.json"
+    },
+    {
+      "chapter": 18,
+      "numeral": "१८",
+      "versesCount": 78,
+      "nameSa": "मोक्षसंन्यासयोग",
+      "nameEn": "Moksha Sanyaas Yoga",
+      "meaningEn": "Yoga through the Perfection of Renunciation and Surrender",
+      "meaningHi": "उपसंहार-संन्यास की सिद्धि",
+      "nameGu": "ગુણ પરિણામો અને ઉપસંહાર",
+      "assetFile": "texts/gita/ch_18.json"
+    }
+  ]
+}

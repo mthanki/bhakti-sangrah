@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Sacred Yajna flame -->
+    <path android:fillColor="#FFE56B24" android:pathData="M24,6 C20,13 13,18 13,26 C13,32 18,35 24,35 C30,35 35,32 35,26 C35,19 29,15 27,11 C26,14 24.5,16 24,6 Z" />
+    <path android:fillColor="#FFFFC95C" android:pathData="M24,14 C21,19 18,22.5 18,27 C18,31 20.5,33.5 24,33.5 C27.5,33.5 30,31 30,27 C30,22 26,19 24,14 Z" />
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,22 C22,25 21,27 21,29.5 C21,31.5 22.3,33 24,33 C25.7,33 27,31.5 27,29.5 C27,27 26,25 24,22 Z" />
+    <!-- Havan Kund base -->
+    <path android:fillColor="#FFD49A5A" android:pathData="M11,34 L37,34 L33,40 L15,40 Z" />
+    <path android:strokeColor="#FF8A3D12" android:strokeWidth="1.2" android:pathData="M13,37 L35,37" />
+</vector>

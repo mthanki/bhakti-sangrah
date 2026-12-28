@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Radiance behind Devi lotus -->
+    <path android:fillColor="#26FFD68A" android:pathData="M24,7 A17,17 0 1,1 23.99,7 Z" />
+    <!-- Lotus petals (Shakti / Devi Mahatmya) -->
+    <path android:fillColor="#FFF29F74" android:pathData="M24,34 C15,34 9,28 11,22 C16,24 20,28 24,34 Z" />
+    <path android:fillColor="#FFF29F74" android:pathData="M24,34 C33,34 39,28 37,22 C32,24 28,28 24,34 Z" />
+    <path android:fillColor="#FFFFE2A8" android:pathData="M24,34 C18,29 14,22 17,16 C20.5,20 22.5,26 24,34 Z" />
+    <path android:fillColor="#FFFFE2A8" android:pathData="M24,34 C30,29 34,22 31,16 C27.5,20 25.5,26 24,34 Z" />
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,11 C20,17 19.5,26 24,34 C28.5,26 28,17 24,11 Z" />
+    <path android:fillColor="#FFC83E37" android:pathData="M24,20 A3.5,3.5 0 1,1 23.99,20 Z" />
+    <path android:strokeColor="#FFFFD68A" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M14,37 L34,37" />
+</vector>

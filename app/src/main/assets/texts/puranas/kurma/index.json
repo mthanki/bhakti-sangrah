@@ -1,0 +1,30 @@
+{
+  "id": "kurma",
+  "titleHi": "कूर्म पुराण",
+  "titleEn": "Kurma Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 95,
+  "totalShlokas": 5824,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "पूर्व विभाग",
+      "nameEn": "Purva Vibhaga (Part I)",
+      "chaptersCount": 51,
+      "shlokasCount": 3132,
+      "assetFile": "texts/puranas/kurma/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "उत्तर विभाग",
+      "nameEn": "Uttara Vibhaga (Part II)",
+      "chaptersCount": 44,
+      "shlokasCount": 2692,
+      "assetFile": "texts/puranas/kurma/b02.json"
+    }
+  ]
+}

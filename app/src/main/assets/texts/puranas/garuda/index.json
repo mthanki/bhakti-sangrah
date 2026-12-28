@@ -1,0 +1,39 @@
+{
+  "id": "garuda",
+  "titleHi": "गरुड पुराण",
+  "titleEn": "Garuda Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 317,
+  "totalShlokas": 11978,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "आचार काण्ड (पूर्व)",
+      "nameEn": "Book I • Achara Kanda",
+      "chaptersCount": 239,
+      "shlokasCount": 7104,
+      "assetFile": "texts/puranas/garuda/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "प्रेत कल्प (धर्म काण्ड)",
+      "nameEn": "Book II • Preta Kalpa",
+      "chaptersCount": 49,
+      "shlokasCount": 2896,
+      "assetFile": "texts/puranas/garuda/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "ब्रह्म काण्ड (उत्तर)",
+      "nameEn": "Book III • Brahma Kanda",
+      "chaptersCount": 29,
+      "shlokasCount": 1978,
+      "assetFile": "texts/puranas/garuda/b03.json"
+    }
+  ]
+}

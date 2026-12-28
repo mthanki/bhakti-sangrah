@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Radiant halo circle -->
+    <path
+        android:fillColor="#26FFD88A"
+        android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z" />
+    <path
+        android:strokeColor="#66FFD88A"
+        android:strokeWidth="1.2"
+        android:pathData="M54,19 A35,35 0 1,1 53.99,19 Z" />
+    <!-- Subtle Chakra rays around top half -->
+    <path
+        android:strokeColor="#99FFE5AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M54,11 L54,16 M27,25 L31,29 M81,25 L77,29 M17,48 L22,48 M91,48 L86,48 M37,16 L39,21 M71,16 L69,21" />
+    <!-- Sacred Panchajanya Shankh (Conch) Silhouette -->
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M54,23 C63,28 70,38 70,50 C70,63 62,71 54,75 C46,71 38,63 38,50 C38,38 45,28 54,23 Z" />
+    <!-- Graceful spiral ridges carved in deep teal-maroon -->
+    <path
+        android:strokeColor="#AA174957"
+        android:strokeWidth="1.45"
+        android:strokeLineCap="round"
+        android:pathData="M43,43 C48,37 60,37 65,43 M41,51 C48,45 60,45 67,51 M43,59 C49,54 59,54 65,59 M47,66 C51,63 57,63 61,66" />
+    <!-- Conch opening slit -->
+    <path
+        android:fillColor="#AA174957"
+        android:pathData="M55,33 C60,39 61,51 56,59 C53,51 53,41 55,33 Z" />
+    <!-- Sacred Lotus Base Pedestal -->
+    <path
+        android:fillColor="#FFFFECC2"
+        android:pathData="M54,75 C50.8,79.5 49.5,84 54,89.5 C58.5,84 57.2,79.5 54,75 Z" />
+    <path
+        android:fillColor="#E6F5D28C"
+        android:pathData="M43,78 C40,82.5 42,87.5 50.5,89.5 C48,84.8 45.5,80.5 43,78 Z" />
+    <path
+        android:fillColor="#E6F5D28C"
+        android:pathData="M65,78 C68,82.5 66,87.5 57.5,89.5 C60,84.8 62.5,80.5 65,78 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M31,83 C34,89 41.5,92 50,91.5 C44,88.2 37.5,84.5 31,83 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M77,83 C74,89 66.5,92 58,91.5 C64,88.2 70.5,84.5 77,83 Z" />
+</vector>

@@ -1,0 +1,66 @@
+{
+  "id": "vishnu",
+  "titleHi": "विष्णु पुराण",
+  "titleEn": "Vishnu Purana",
+  "hasWilsonEn": true,
+  "attributionEn": "Sanskrit: GRETIL (Venkatesvara Press 1910, CC BY-NC-SA 4.0) • English: H. H. Wilson (1840 PD).",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0) • अंग्रेज़ी गद्य: H. H. Wilson (1840, सार्वजनिक डोमेन)।",
+  "totalChapters": 126,
+  "totalShlokas": 6379,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "प्रथम अंश",
+      "nameEn": "Book I • Creation",
+      "chaptersCount": 22,
+      "shlokasCount": 1414,
+      "assetFile": "texts/puranas/vishnu/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "द्वितीय अंश",
+      "nameEn": "Book II • Cosmology & Earth",
+      "chaptersCount": 16,
+      "shlokasCount": 784,
+      "assetFile": "texts/puranas/vishnu/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "तृतीय अंश",
+      "nameEn": "Book III • Manvantaras & Vedas",
+      "chaptersCount": 18,
+      "shlokasCount": 836,
+      "assetFile": "texts/puranas/vishnu/b03.json"
+    },
+    {
+      "book": 4,
+      "numeral": "४",
+      "nameSa": "चतुर्थ अंश",
+      "nameEn": "Book IV • Royal Dynasties",
+      "chaptersCount": 24,
+      "shlokasCount": 1333,
+      "assetFile": "texts/puranas/vishnu/b04.json"
+    },
+    {
+      "book": 5,
+      "numeral": "५",
+      "nameSa": "पञ्चम अंश",
+      "nameEn": "Book V • Life of Shri Krishna",
+      "chaptersCount": 38,
+      "shlokasCount": 1515,
+      "assetFile": "texts/puranas/vishnu/b05.json"
+    },
+    {
+      "book": 6,
+      "numeral": "६",
+      "nameSa": "षष्ठ अंश",
+      "nameEn": "Book VI • Dissolution & Moksha",
+      "chaptersCount": 8,
+      "shlokasCount": 497,
+      "assetFile": "texts/puranas/vishnu/b06.json"
+    }
+  ]
+}

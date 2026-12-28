@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Crescent moon behind Trishul -->
+    <path android:fillColor="#FFE2ECFF" android:pathData="M26,7 C18.5,8.5 14,15 15.5,22.5 C16.8,29 23,33 29.5,31.5 C24,30.5 20,26 19.5,20 C19,14 22,9.5 26,7 Z" />
+    <!-- Central Trident (Trishul) -->
+    <path android:strokeColor="#FFFFE2A8" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M24,8 L24,41 M16,13 C16,20 19.5,23 24,23 C28.5,23 32,20 32,13" />
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,6 L26.2,11 L21.8,11 Z M16,10.5 L17.8,14.5 L14.2,14.5 Z M32,10.5 L33.8,14.5 L30.2,14.5 Z" />
+    <!-- Damaru (small hourglass drum) tied to shaft -->
+    <path android:fillColor="#FFD97B2E" android:pathData="M19,27 L29,27 L24,31 L29,35 L19,35 L24,31 Z" />
+    <path android:strokeColor="#FFFFF4DC" android:strokeWidth="1.0" android:pathData="M21,28.5 L27,28.5 M21,33.5 L27,33.5" />
+</vector>

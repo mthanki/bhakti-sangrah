@@ -1,0 +1,52 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Concentric subtle gold halo inside safe zone -->
+    <path
+        android:strokeColor="#80F4B85A"
+        android:strokeWidth="1.2"
+        android:pathData="M54,27 A27,27 0 1,1 53.99,27 Z" />
+    <path
+        android:strokeColor="#AAE4B95C"
+        android:strokeWidth="1.0"
+        android:strokeLineCap="round"
+        android:pathData="M54,22 L54,26 M30,34 L34,37 M78,34 L74,37 M25,52 L29,52 M83,52 L79,52 M39,25 L41.5,29 M69,25 L66.5,29" />
+
+    <!-- Antique-gold Gada (Mace) silhouette -->
+    <path
+        android:fillColor="#FFF5CE85"
+        android:pathData="M54,28 C56,31 57,33 56,35.5 L52,35.5 C51,33 52,31 54,28 Z" />
+    <path
+        android:fillColor="#FFF5CE85"
+        android:pathData="M54,36 C61.2,36 65.5,40.5 65.5,46.5 C65.5,52.5 61.2,57 54,57 C46.8,57 42.5,52.5 42.5,46.5 C42.5,40.5 46.8,36 54,36 Z" />
+    <path
+        android:strokeColor="#7E1F28"
+        android:strokeWidth="1.0"
+        android:strokeLineCap="round"
+        android:pathData="M54,37.8 L54,55.2 M48.5,39.5 C46.5,44 46.5,49 48.5,53.5 M59.5,39.5 C61.5,44 61.5,49 59.5,53.5" />
+    <path
+        android:fillColor="#FFE6B85C"
+        android:pathData="M48.5,58 L59.5,58 L58.5,60.2 L49.5,60.2 Z" />
+    <path
+        android:fillColor="#FFF5CE85"
+        android:pathData="M51.2,61 L56.8,61 L56,74 L52,74 Z" />
+
+    <!-- Blooming gold Lotus base silhouette -->
+    <path
+        android:fillColor="#FFF7D898"
+        android:pathData="M54,66.5 C51.4,70.5 50.5,74.5 54,79.5 C57.5,74.5 56.6,70.5 54,66.5 Z" />
+    <path
+        android:fillColor="#FFE6B85C"
+        android:pathData="M46.5,69.5 C44,73.5 45.2,78 51.5,80 C49.5,75.5 48,72 46.5,69.5 Z" />
+    <path
+        android:fillColor="#FFE6B85C"
+        android:pathData="M61.5,69.5 C64,73.5 62.8,78 56.5,80 C58.5,75.5 60,72 61.5,69.5 Z" />
+    <path
+        android:fillColor="#FFD49A3E"
+        android:pathData="M38.5,74 C40.5,78.5 45.5,81.5 50.5,81 C46.5,78.2 42.5,75.2 38.5,74 Z" />
+    <path
+        android:fillColor="#FFD49A3E"
+        android:pathData="M69.5,74 C67.5,78.5 62.5,81.5 57.5,81 C61.5,78.2 65.5,75.2 69.5,74 Z" />
+</vector>

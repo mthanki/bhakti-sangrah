@@ -1,0 +1,21 @@
+{
+  "id": "brahma",
+  "titleHi": "ब्रह्म पुराण",
+  "titleEn": "Brahma Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 246,
+  "totalShlokas": 13802,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "ब्रह्म पुराण",
+      "nameEn": "Brahma Purana",
+      "chaptersCount": 246,
+      "shlokasCount": 13802,
+      "assetFile": "texts/puranas/brahma/b01.json"
+    }
+  ]
+}

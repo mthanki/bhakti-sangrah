@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Sacred Chhatra (Vamana's Umbrella) -->
+    <path android:strokeColor="#FFE8B86A" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M24,10 L24,35 C24,38.5 20,39 19,36.5" />
+    <path android:fillColor="#FFFFE2A8" android:pathData="M7,25 C8,15.5 15,11 24,11 C33,11 40,15.5 41,25 Z" />
+    <path android:fillColor="#FFD97B2E" android:pathData="M14,25 C15,16.5 19,12 24,11 C29,12 33,16.5 34,25 Z" />
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,7 L26,11.5 L22,11.5 Z" />
+    <path android:strokeColor="#FF8A3D12" android:strokeWidth="1.2" android:fillColor="#00000000"
+        android:pathData="M7,25 Q11,22.5 15,25 T24,25 T33,25 T41,25" />
+</vector>

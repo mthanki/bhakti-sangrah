@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Radiant Sudarshan Chakra outer ring silhouette -->
+    <path
+        android:fillColor="#26FFE29A"
+        android:pathData="M54,14 A36,36 0 1,1 53.99,14 Z" />
+    <path
+        android:strokeColor="#AAFFD88A"
+        android:strokeWidth="1.8"
+        android:pathData="M54,18 A32,32 0 1,1 53.99,18 Z" />
+    <!-- Subtle Chakra serrated rays -->
+    <path
+        android:strokeColor="#88FFE5AE"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M54,11 L54,16 M54,84 L54,89 M17,50 L22,50 M86,50 L91,50 M27,23 L31,27 M77,73 L81,77 M81,23 L77,27 M31,73 L27,77 M36,15 L38,20 M70,80 L72,85 M72,15 L70,20 M38,80 L36,85" />
+    <!-- Graceful stylized Peacock Feather (Morpankh) Silhouette -->
+    <path
+        android:strokeColor="#FFFFE5AE"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M43,72 C46,57 52,44 63,31" />
+    <path
+        android:fillColor="#FFFFECC2"
+        android:pathData="M62,25 C71,25 75,34 69,43 C65,49 58,52 52,50 C50,42 54,28 62,25 Z" />
+    <path
+        android:fillColor="#CC1E5D55"
+        android:pathData="M62,30 C67.5,30.5 69.5,36 66,41 C63.5,44.5 59,46 56,44.5 C55,40 57.5,31.5 62,30 Z" />
+    <path
+        android:fillColor="#AA7E1F28"
+        android:pathData="M61.5,34 C64.2,34.5 65,37.2 63.3,39.5 C62,41.3 59.5,42 58.2,41 C57.8,38.8 59.2,34.8 61.5,34 Z" />
+    <!-- Sacred open Granth (Book) silhouette at base -->
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M54,67 C47,62.5 38,61 28,63 L28,83 C38,81 47,82.5 54,87 C61,82.5 70,81 80,83 L80,63 C70,61 61,62.5 54,67 Z" />
+    <path
+        android:strokeColor="#AA7E1F28"
+        android:strokeWidth="1.4"
+        android:pathData="M54,67 L54,87" />
+    <!-- Page lines hint -->
+    <path
+        android:strokeColor="#887E1F28"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M34,69 C40,68 45,69 49,71 M34,74 C40,73 45,74 49,76 M74,69 C68,68 63,69 59,71 M74,74 C68,73 63,74 59,76" />
+    <!-- Base pedestal ribbon -->
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M24,87 C36,85 45,86.5 54,91 C63,86.5 72,85 84,87 L82,90 C71,88.2 62,89.5 54,93.5 C46,89.5 37,88.2 26,90 Z" />
+</vector>

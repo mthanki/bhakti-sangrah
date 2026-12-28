@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Peacock feather (Mor Pankh) -->
+    <path android:fillColor="#FF2D8A6E" android:pathData="M28,8 C22,10 19,16 21,23 C27,22 32,17 31,11 Z" />
+    <path android:fillColor="#FF1B5B9A" android:pathData="M27,12 C24,13.5 23,16.5 24,19.5 C27,19 29,16.5 28.5,13.5 Z" />
+    <path android:fillColor="#FFFFD68A" android:pathData="M26.2,14.5 A1.6,1.6 0 1,1 26.19,14.5 Z" />
+    <path android:strokeColor="#FFE8B86A" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M22,22 L17,31" />
+    <!-- Bansuri Flute diagonal -->
+    <path android:strokeColor="#FFFFE2A8" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M9,34 L39,23" />
+    <path android:strokeColor="#FF8A3D12" android:strokeWidth="0.9" android:pathData="M15,31.8 L15.5,32.6 M20,30 L20.5,30.8 M25,28.1 L25.5,28.9 M30,26.3 L30.5,27.1" />
+</vector>

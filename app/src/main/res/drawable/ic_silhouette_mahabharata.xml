@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Radiant Sun Halo behind chariot wheel -->
+    <path
+        android:fillColor="#26FFD88A"
+        android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z" />
+    <!-- Iconic Chariot Wheel (Rath Chakra) outer rim -->
+    <path
+        android:strokeColor="#FFFFE5AE"
+        android:strokeWidth="3.2"
+        android:pathData="M54,20 A34,34 0 1,1 53.99,20 Z" />
+    <path
+        android:strokeColor="#BBFFD88A"
+        android:strokeWidth="1.2"
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z" />
+    <!-- 12 Chariot Spokes -->
+    <path
+        android:strokeColor="#E6F5D28C"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M54,22 L54,86 M22,54 L86,54 M31.4,31.4 L76.6,76.6 M76.6,31.4 L31.4,76.6 M38,26.3 L70,81.7 M70,26.3 L38,81.7 M26.3,38 L81.7,70 M81.7,38 L26.3,70" />
+    <!-- Center hub carved disk -->
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M54,44 A10,10 0 1,1 53.99,44 Z" />
+    <path
+        android:fillColor="#CC7E1F28"
+        android:pathData="M54,48 A6,6 0 1,1 53.99,48 Z" />
+    <path
+        android:fillColor="#FFFFECC2"
+        android:pathData="M54,51.2 A2.8,2.8 0 1,1 53.99,51.2 Z" />
+    <!-- Subtle ceremonial Shankh / Bow arc accent at top -->
+    <path
+        android:strokeColor="#FFFFECC2"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M34,19 C43,10 65,10 74,19" />
+    <!-- Lotus base -->
+    <path
+        android:fillColor="#E6F5D28C"
+        android:pathData="M54,82 C51.2,86 50,90 54,95 C58,90 56.8,86 54,82 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M43,85 C40.5,89 42,93.5 49.5,95 C47,91 45,87.5 43,85 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M65,85 C67.5,89 66,93.5 58.5,95 C61,91 63,87.5 65,85 Z" />
+</vector>

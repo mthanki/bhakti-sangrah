@@ -1,0 +1,21 @@
+{
+  "id": "linga",
+  "titleHi": "लिङ्ग पुराण",
+  "titleEn": "Linga Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 108,
+  "totalShlokas": 6831,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "लिङ्ग पुराण",
+      "nameEn": "Linga Purana",
+      "chaptersCount": 108,
+      "shlokasCount": 6831,
+      "assetFile": "texts/puranas/linga/b01.json"
+    }
+  ]
+}

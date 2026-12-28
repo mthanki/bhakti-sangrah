@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Sacred Golden Blooming Lotus (Brahma's seat) -->
+    <path android:fillColor="#26FFD68A" android:pathData="M24,7 A17,17 0 1,1 23.99,7 Z" />
+    <path android:fillColor="#FFD97B2E" android:pathData="M24,33 C14,33 7,27 9,20 C14.5,22 19,27 24,33 Z" />
+    <path android:fillColor="#FFD97B2E" android:pathData="M24,33 C34,33 41,27 39,20 C33.5,22 29,27 24,33 Z" />
+    <path android:fillColor="#FFFFC95C" android:pathData="M24,33 C17,27 13,20 15.5,13 C20,17 22,25 24,33 Z" />
+    <path android:fillColor="#FFFFC95C" android:pathData="M24,33 C31,27 35,20 32.5,13 C28,17 26,25 24,33 Z" />
+    <path android:fillColor="#FFFFF4DC" android:pathData="M24,9 C19.5,16 19,25 24,33 C29,25 28.5,16 24,9 Z" />
+    <!-- Stem base -->
+    <path android:strokeColor="#FFFFD68A" android:strokeWidth="2.2" android:strokeLineCap="round"
+        android:pathData="M24,33 L24,40 M15,37 Q24,34 33,37" />
+</vector>

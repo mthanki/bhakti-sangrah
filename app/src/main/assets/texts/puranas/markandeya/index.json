@@ -1,0 +1,21 @@
+{
+  "id": "markandeya",
+  "titleHi": "मार्कण्डेय पुराण",
+  "titleEn": "Markandeya Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 90,
+  "totalShlokas": 4530,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "मार्कण्डेय पुराण",
+      "nameEn": "Markandeya Purana",
+      "chaptersCount": 90,
+      "shlokasCount": 4530,
+      "assetFile": "texts/puranas/markandeya/b01.json"
+    }
+  ]
+}

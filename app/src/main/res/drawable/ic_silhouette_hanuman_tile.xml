@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Temple arch silhouette frame -->
+    <path
+        android:fillColor="#48FFD89B"
+        android:pathData="M54,10 C42,20 22,26 18,46 L18,98 L24,98 L24,48 C27,31 44,24 54,16 C64,24 81,31 84,48 L84,98 L90,98 L90,46 C86,26 66,20 54,10 Z" />
+
+    <!-- Rising radiant sun silhouette halo -->
+    <path
+        android:fillColor="#36FFCC70"
+        android:pathData="M54,28 A22,22 0 1,1 53.99,28 Z" />
+    <path
+        android:strokeColor="#88FFD88A"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,18 L54,22.5 M32,33 L36,36 M76,33 L72,36 M25,49 L30,49 M83,49 L78,49 M37,24 L40,28 M71,24 L68,28" />
+
+    <!-- Ornate Symmetrical Gada (Mace) with crisp carved maroon ribs -->
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M54,21 C56.5,24.5 58,27 56.8,30 L51.2,30 C50,27 51.5,24.5 54,21 Z" />
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M54,31 C63.5,31 69,37 69,44.5 C69,52 63.5,58 54,58 C44.5,58 39,52 39,44.5 C39,37 44.5,31 54,31 Z" />
+    <!-- Carved deep maroon flutes -->
+    <path
+        android:strokeColor="#AA7E1F28"
+        android:strokeWidth="1.35"
+        android:strokeLineCap="round"
+        android:pathData="M54,33 L54,56 M46.8,35.2 C43.8,41 43.8,48 46.8,53.8 M61.2,35.2 C64.2,41 64.2,48 61.2,53.8" />
+    <!-- Collar ring -->
+    <path
+        android:fillColor="#FFF5D28C"
+        android:pathData="M47,59 L61,59 C61,61.2 59.5,62 58,62 L50,62 C48.5,62 47,61.2 47,59 Z" />
+    <!-- Tapered shaft -->
+    <path
+        android:fillColor="#FFFFE5AE"
+        android:pathData="M50.5,63 L57.5,63 L56.4,81 L51.6,81 Z" />
+    <path
+        android:strokeColor="#AA7E1F28"
+        android:strokeWidth="1.1"
+        android:pathData="M50.9,69.5 L57.1,69.5 M51.3,74.8 L56.7,74.8" />
+
+    <!-- Blooming Lotus Pedestal Silhouette -->
+    <path
+        android:fillColor="#FFFFECC2"
+        android:pathData="M54,73 C51,77.5 49.5,82.5 54,88.5 C58.5,82.5 57,77.5 54,73 Z" />
+    <path
+        android:fillColor="#E6F5D28C"
+        android:pathData="M45,76.5 C41.5,81 43,86.5 51,89 C48.5,83.5 47,79.5 45,76.5 Z" />
+    <path
+        android:fillColor="#E6F5D28C"
+        android:pathData="M63,76.5 C66.5,81 65,86.5 57,89 C59.5,83.5 61,79.5 63,76.5 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M34,82 C36.5,88 43,91.5 50,91 C44.5,87.5 39,83.5 34,82 Z" />
+    <path
+        android:fillColor="#CCE5B766"
+        android:pathData="M74,82 C71.5,88 65,91.5 58,91 C63.5,87.5 69,83.5 74,82 Z" />
+    <path
+        android:fillColor="#AAE5B766"
+        android:pathData="M38,93.5 L70,93.5 C69,95 66,95.5 54,95.5 C42,95.5 39,95 38,93.5 Z" />
+</vector>

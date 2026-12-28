@@ -1,0 +1,30 @@
+{
+  "id": "narada",
+  "titleHi": "नारद पुराण",
+  "titleEn": "Narada Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 167,
+  "totalShlokas": 15610,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "पूर्व भाग",
+      "nameEn": "Purva Bhaga (Part I)",
+      "chaptersCount": 124,
+      "shlokasCount": 13110,
+      "assetFile": "texts/puranas/narada/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "उत्तर भाग",
+      "nameEn": "Uttara Bhaga (Part II)",
+      "chaptersCount": 43,
+      "shlokasCount": 2500,
+      "assetFile": "texts/puranas/narada/b02.json"
+    }
+  ]
+}

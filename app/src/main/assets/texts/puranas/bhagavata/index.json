@@ -1,0 +1,120 @@
+{
+  "id": "bhagavata",
+  "titleHi": "श्रीमद्भागवत पुराण",
+  "titleEn": "Bhagavata Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 335,
+  "totalShlokas": 14093,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "स्कन्ध १",
+      "nameEn": "Skandha 1",
+      "chaptersCount": 19,
+      "shlokasCount": 813,
+      "assetFile": "texts/puranas/bhagavata/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "स्कन्ध २",
+      "nameEn": "Skandha 2",
+      "chaptersCount": 10,
+      "shlokasCount": 391,
+      "assetFile": "texts/puranas/bhagavata/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "स्कन्ध ३",
+      "nameEn": "Skandha 3",
+      "chaptersCount": 33,
+      "shlokasCount": 1413,
+      "assetFile": "texts/puranas/bhagavata/b03.json"
+    },
+    {
+      "book": 4,
+      "numeral": "४",
+      "nameSa": "स्कन्ध ४",
+      "nameEn": "Skandha 4",
+      "chaptersCount": 31,
+      "shlokasCount": 1449,
+      "assetFile": "texts/puranas/bhagavata/b04.json"
+    },
+    {
+      "book": 5,
+      "numeral": "५",
+      "nameSa": "स्कन्ध ५",
+      "nameEn": "Skandha 5",
+      "chaptersCount": 26,
+      "shlokasCount": 661,
+      "assetFile": "texts/puranas/bhagavata/b05.json"
+    },
+    {
+      "book": 6,
+      "numeral": "६",
+      "nameSa": "स्कन्ध ६",
+      "nameEn": "Skandha 6",
+      "chaptersCount": 19,
+      "shlokasCount": 851,
+      "assetFile": "texts/puranas/bhagavata/b06.json"
+    },
+    {
+      "book": 7,
+      "numeral": "७",
+      "nameSa": "स्कन्ध ७",
+      "nameEn": "Skandha 7",
+      "chaptersCount": 15,
+      "shlokasCount": 750,
+      "assetFile": "texts/puranas/bhagavata/b07.json"
+    },
+    {
+      "book": 8,
+      "numeral": "८",
+      "nameSa": "स्कन्ध ८",
+      "nameEn": "Skandha 8",
+      "chaptersCount": 24,
+      "shlokasCount": 933,
+      "assetFile": "texts/puranas/bhagavata/b08.json"
+    },
+    {
+      "book": 9,
+      "numeral": "९",
+      "nameSa": "स्कन्ध ९",
+      "nameEn": "Skandha 9",
+      "chaptersCount": 24,
+      "shlokasCount": 965,
+      "assetFile": "texts/puranas/bhagavata/b09.json"
+    },
+    {
+      "book": 10,
+      "numeral": "१०",
+      "nameSa": "स्कन्ध १०",
+      "nameEn": "Skandha 10",
+      "chaptersCount": 90,
+      "shlokasCount": 3936,
+      "assetFile": "texts/puranas/bhagavata/b10.json"
+    },
+    {
+      "book": 11,
+      "numeral": "११",
+      "nameSa": "स्कन्ध ११",
+      "nameEn": "Skandha 11",
+      "chaptersCount": 31,
+      "shlokasCount": 1366,
+      "assetFile": "texts/puranas/bhagavata/b11.json"
+    },
+    {
+      "book": 12,
+      "numeral": "१२",
+      "nameSa": "स्कन्ध १२",
+      "nameEn": "Skandha 12",
+      "chaptersCount": 13,
+      "shlokasCount": 565,
+      "assetFile": "texts/puranas/bhagavata/b12.json"
+    }
+  ]
+}

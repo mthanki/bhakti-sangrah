@@ -1,0 +1,24 @@
+# Secrets & local keys
+.env
+.env.local
+.env.*
+
+# Android / Gradle / Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
+captures/
+
+# IDE & OS
+.idea/
+*.iml
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

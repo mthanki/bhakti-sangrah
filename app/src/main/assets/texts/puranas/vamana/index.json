@@ -1,0 +1,21 @@
+{
+  "id": "vamana",
+  "titleHi": "वामन पुराण",
+  "titleEn": "Vamana Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 69,
+  "totalShlokas": 4517,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "वामन पुराण",
+      "nameEn": "Vamana Purana",
+      "chaptersCount": 69,
+      "shlokasCount": 4517,
+      "assetFile": "texts/puranas/vamana/b01.json"
+    }
+  ]
+}

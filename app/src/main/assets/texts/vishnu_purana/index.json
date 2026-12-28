@@ -1,0 +1,69 @@
+{
+  "titleHi": "विष्णु पुराण",
+  "titleEn": "Vishnu Purana",
+  "attributionEn": "English translation: H. H. Wilson (1840, Public Domain) via WisdomLib.",
+  "attributionHi": "अंग्रेज़ी अनुवाद: एच. एच. विल्सन (1840, सार्वजनिक डोमेन) — WisdomLib के माध्यम से।",
+  "totalChapters": 125,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "प्रथमांशः",
+      "nameEn": "Book I",
+      "meaningHi": "सृष्टि, ध्रुव एवं प्रह्लाद चरित्र",
+      "meaningEn": "Creation, Dhruva & Prahlada",
+      "chaptersCount": 22,
+      "assetFile": "texts/vishnu_purana/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "द्वितीयांशः",
+      "nameEn": "Book II",
+      "meaningHi": "भूगोल, भरत चरित्र एवं लोक वर्णन",
+      "meaningEn": "Geography, Bharata & Cosmos",
+      "chaptersCount": 16,
+      "assetFile": "texts/vishnu_purana/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "तृतीयांशः",
+      "nameEn": "Book III",
+      "meaningHi": "मन्वन्तर, वेद एवं धर्म वर्णन",
+      "meaningEn": "Manvantaras, Vedas & Dharma",
+      "chaptersCount": 18,
+      "assetFile": "texts/vishnu_purana/b03.json"
+    },
+    {
+      "book": 4,
+      "numeral": "४",
+      "nameSa": "चतुर्थांशः",
+      "nameEn": "Book IV",
+      "meaningHi": "सूर्यवंश एवं चन्द्रवंश चरित्र",
+      "meaningEn": "Solar & Lunar Dynasties",
+      "chaptersCount": 23,
+      "assetFile": "texts/vishnu_purana/b04.json"
+    },
+    {
+      "book": 5,
+      "numeral": "५",
+      "nameSa": "पञ्चमांशः",
+      "nameEn": "Book V",
+      "meaningHi": "श्रीकृष्ण चरित्र",
+      "meaningEn": "Life of Lord Krishna",
+      "chaptersCount": 38,
+      "assetFile": "texts/vishnu_purana/b05.json"
+    },
+    {
+      "book": 6,
+      "numeral": "६",
+      "nameSa": "षष्टांशः",
+      "nameEn": "Book VI",
+      "meaningHi": "कलियुग, प्रलय एवं मोक्ष",
+      "meaningEn": "Kali Yuga, Dissolution & Moksha",
+      "chaptersCount": 8,
+      "assetFile": "texts/vishnu_purana/b06.json"
+    }
+  ]
+}

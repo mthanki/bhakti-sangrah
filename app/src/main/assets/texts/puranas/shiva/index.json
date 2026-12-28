@@ -1,0 +1,39 @@
+{
+  "id": "shiva",
+  "titleHi": "शिव पुराण",
+  "titleEn": "Shiva Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 101,
+  "totalShlokas": 5665,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "विद्येश्वर संहिता",
+      "nameEn": "Vidyesvara Samhita (Book 1)",
+      "chaptersCount": 25,
+      "shlokasCount": 1540,
+      "assetFile": "texts/puranas/shiva/b01.json"
+    },
+    {
+      "book": 2,
+      "numeral": "२",
+      "nameSa": "वायवीय संहिता (पूर्व)",
+      "nameEn": "Vayaviya Samhita I (Book 7.1)",
+      "chaptersCount": 35,
+      "shlokasCount": 1764,
+      "assetFile": "texts/puranas/shiva/b02.json"
+    },
+    {
+      "book": 3,
+      "numeral": "३",
+      "nameSa": "वायवीय संहिता (उत्तर)",
+      "nameEn": "Vayaviya Samhita II (Book 7.2)",
+      "chaptersCount": 41,
+      "shlokasCount": 2361,
+      "assetFile": "texts/puranas/shiva/b03.json"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "matsya",
+  "titleHi": "मत्स्य पुराण",
+  "titleEn": "Matsya Purana",
+  "hasWilsonEn": false,
+  "attributionEn": "Original Sanskrit: GRETIL (CC BY-NC-SA 4.0) converted to Devanagari + IAST Roman.",
+  "attributionHi": "मूल संस्कृत: GRETIL (CC BY-NC-SA 4.0), देवनागरी + रोमन लिप्यंतरण सहित।",
+  "totalChapters": 176,
+  "totalShlokas": 8551,
+  "books": [
+    {
+      "book": 1,
+      "numeral": "१",
+      "nameSa": "मत्स्य पुराण",
+      "nameEn": "Matsya Purana",
+      "chaptersCount": 176,
+      "shlokasCount": 8551,
+      "assetFile": "texts/puranas/matsya/b01.json"
+    }
+  ]
+}
