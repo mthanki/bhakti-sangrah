@@ -20,8 +20,9 @@ Use this file to resume cleanly in a fresh conversation without relying on chat 
 - Connected phone: **Realme RMX5261** (`720x1570`) over Wi-Fi ADB. mDNS serial contains a space: `adb-3L366H00KP900000-q2JV4D (2)._adb-tls-connect._tcp`. Always start server, poll up to 10s for `q2JV4D.*\tdevice\b`, and parse serial via `($line.Line -split "\`t")[0].Trim()`.
 - PowerShell 5.1 shell: no `&&`/`||` chaining (use `;` + check `$LASTEXITCODE`). Write complex JS/regex logic in `.mjs` files instead of double-quoted `node -e`.
 
-## Current Release: `v2.3.0` (`versionCode = 29`)
-APK: `c:\dev\ALL\BhaktiSangrah-v2.3.0.apk`
+## Current Release: `v2.4.0` (`versionCode = 30`)
+APK: `c:\dev\ALL\BhaktiSangrah-v2.4.0.apk`
+Private GitHub repo: `https://github.com/mthanki/bhakti-sangrah` (`main`, `.env.local` and `*.apk` gitignored).
 
 ### Bookmarks & Auto-Saved Reading Progress
 - `BookmarkStore.kt` + `BookmarksSheet.kt` (`SharedPreferences` JSON via `kotlinx.serialization`, 100% offline, zero permissions).
@@ -34,12 +35,14 @@ APK: `c:\dev\ALL\BhaktiSangrah-v2.3.0.apk`
 - Language checkboxes (`Sanskrit`, `Hindi`, `English`, `Gujarati`) + quick presets (`All`, `English Only`, `Sanskrit Only`, `SA + HI`), gender preference (`Any`/`Female`/`Male`), offline-only toggle, per-language installed voice pickers (with `hi-IN` fallback for Sanskrit when no `sa-IN` voice is installed), rate (`0.6x–1.6x`) & pitch (`0.7x–1.3x`) sliders, sample preview button, and shortcut to phone TTS settings.
 - **RMX5261 specs verified:** MediaTek MT6835, Android 16, `3,620 MB` usable RAM (~70 MB idle free + 4 GB swap), `14 GB` storage free, `com.google.android.tts` default engine.
 
-### Completed Machine-Translated Puranas (3 / 13 — 830 ch · 29,603 shlokas in 4 languages)
-- `scripts/translate_purana_gemini.mjs --puranas=<id>` (Gemma excluded, `90 s` timeout, `maxChunk: 25`, `autoFixGujarati` exact Devanagari→Gujarati Unicode block mapper incl. vocalic `0x0960..0x0963`, pure-mantra `hi` copy bypass).
-  - **Vishnu Purana (`b01..b06.json`):** **126/126 ch · 6,379/6,379 shlokas (100.0%)** — audited `0` empty / `0` script leaks / `0` Latin leaks.
-  - **Garuda Purana (`b01..b03.json`):** **317/317 ch · 11,978/11,978 shlokas (100.0%)** — audited `0` empty / `0` script leaks / `0` Latin leaks.
-  - **Agni Purana (`b01..b02.json`):** **387/387 ch · 11,246/11,246 shlokas (100.0%)** — audited `0` empty / `0` script leaks / `0` Latin leaks.
-- Remaining 10 Mahapuranas (Sanskrit + Roman ready for translation): `markandeya` (4,530), `vamana` (4,517), `shiva` (5,665), `kurma` (5,824), `linga` (6,831), `matsya` (8,551), `brahmanda` (13,748), `brahma` (13,802), `bhagavata` (14,093), `narada` (15,610).
+### Completed Machine-Translated Puranas (5 / 13 — 1,341 ch · 52,247 shlokas in 4 languages)
+- `scripts/translate_purana_gemini.mjs --puranas=<id>` (Gemma excluded, `maxChunk: 50`, balanced chapter splits, `5,800` SA-char cap, `maxOutputTokens: 32768`, `180 s` timeout, inline Latin-in-Indic guard, `autoFixGujarati` exact Devanagari→Gujarati Unicode block mapper incl. vocalic `0x0960..0x0963`, pure-mantra `hi` copy bypass).
+  - **Vishnu Purana (`b01..b06.json`):** **126/126 ch · 6,379/6,379 shlokas (100.0%)** — audited `0` empty / `0` script or Latin leaks / `15` `श्रि` colophons stripped.
+  - **Garuda Purana (`b01..b03.json`):** **317/317 ch · 11,978/11,978 shlokas (100.0%)** — audited `0` empty / `0` script or Latin leaks.
+  - **Agni Purana (`b01..b02.json`):** **387/387 ch · 11,246/11,246 shlokas (100.0%)** — audited `0` empty / `0` script or Latin leaks.
+  - **Bhagavata Purana (`b01..b12.json`):** **335/335 ch · 14,093/14,093 shlokas (100.0%)** — audited spotless (`0` empty / `0` script or Latin leaks / `0` colophons).
+  - **Matsya Purana (`b01.json`):** **176/176 ch · 8,551/8,551 shlokas (100.0%)** — audited spotless (`0` empty / `0` script or Latin leaks / `0` colophons).
+- Remaining 8 Mahapuranas (Sanskrit + Roman ready for translation): `vamana` (4,517), `markandeya` (4,530), `shiva` (5,665), `kurma` (5,824), `linga` (6,831), `brahmanda` (13,748), `brahma` (13,802), `narada` (15,610).
 
 ### Bundled Offline Texts (`app/src/main/assets/texts/`)
 1. **Hanuman Chalisa** (`hanuman_chalisa.json`): Gita Press Avadhi-Hindi (2+40+1).
@@ -51,11 +54,13 @@ APK: `c:\dev\ALL\BhaktiSangrah-v2.3.0.apk`
    - **Vishnu Purana** (`texts/puranas/vishnu/b01..b06.json`, Venkatesvara Press 1910): **6 Books · 126 ch · 6,379/6,379 shlokas (100.0%)** — inline **HI/EN/GU Machine Translations (AI)** (`0` empty, `0` leaks).
    - **Garuda Purana** (`texts/puranas/garuda/b01..b03.json`): **3 Kandas · 317 ch · 11,978/11,978 shlokas (100.0%)** — inline **HI/EN/GU Machine Translations (AI)** (`0` empty, `0` leaks).
    - **Agni Purana** (`texts/puranas/agni/b01..b02.json`, BI ed.): **2 Books · 387 ch · 11,246/11,246 shlokas (100.0%)** — inline **HI/EN/GU Machine Translations (AI)** (`0` empty, `0` leaks).
+   - **Bhagavata Purana** (`texts/puranas/bhagavata/b01..b12.json`): **12 Skandhas · 335 ch · 14,093/14,093 shlokas (100.0%)** — inline **HI/EN/GU Machine Translations (AI)** (`0` empty, `0` leaks).
+   - **Matsya Purana** (`texts/puranas/matsya/b01.json`): **176 ch · 8,551/8,551 shlokas (100.0%)** — inline **HI/EN/GU Machine Translations (AI)** (`0` empty, `0` leaks).
    - **3 Public-Domain English chapter-prose tabs** (from `wisdomlib.org`, NOT verse-by-verse):
      - **Vishnu Purana**: H. H. Wilson (1840 PD) — 6 Books, 125 ch (`texts/vishnu_purana/`)
      - **Garuda Purana**: M. N. Dutt (1908 PD) — 248 ch (`texts/puranas_en/garuda/`)
      - **Markandeya Purana**: F. E. Pargiter (1904 PD) — 137 cantos (`texts/puranas_en/markandeya/`)
-   - Remaining 10 Mahapuranas (Sanskrit + Roman): Markandeya, Bhagavata, Matsya, Kurma, Linga Pt I, Brahma, Brahmanda, Narada, Vamana, Shiva (Books 1 & 7).
+   - Remaining 8 Mahapuranas (Sanskrit + Roman): Markandeya, Kurma, Linga Pt I, Brahma, Brahmanda, Narada, Vamana, Shiva (Books 1 & 7).
    - All GRETIL shifted `इति श्री/श्रि...` chapter-end colophons stripped across all 13 Puranas.
 
 ### Full Offline Sanskrit→English Dictionary (`app/src/main/assets/dict/`)
