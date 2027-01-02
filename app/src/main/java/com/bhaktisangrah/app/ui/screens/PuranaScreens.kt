@@ -9,6 +9,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -80,14 +82,16 @@ import com.bhaktisangrah.app.data.SanskritPuranaChapter
 import com.bhaktisangrah.app.data.SanskritPuranaIndex
 import com.bhaktisangrah.app.data.SanskritPuranaVerse
 import com.bhaktisangrah.app.data.TtsManager
+import com.bhaktisangrah.app.ui.components.ContinueReadingCard
 import com.bhaktisangrah.app.ui.components.LanguageToggleChip
+import com.bhaktisangrah.app.ui.components.PuranaSavedShelfCard
 import com.bhaktisangrah.app.ui.components.SacredDivider
 import com.bhaktisangrah.app.ui.components.ShlokaDetailDialog
 import com.bhaktisangrah.app.ui.components.TtsMiniPlayerBar
 import com.bhaktisangrah.app.ui.components.formatForLanguage
 import com.bhaktisangrah.app.ui.theme.NotoSerifGujarati
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun PuranaHubScreen(
     hubCatalog: PuranaHubCatalog,
@@ -102,6 +106,7 @@ fun PuranaHubScreen(
 ) {
     val isEn = prefs.language == AppLanguage.ENGLISH
     val anyBookmarks = bookmarkStore.bookmarks.isNotEmpty() || bookmarkStore.progressMap.keys.any { it.startsWith("purana_") }
+    val fourLangCount = remember(hubCatalog.puranas) { hubCatalog.puranas.count { it.isFourLangComplete } }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -115,14 +120,15 @@ fun PuranaHubScreen(
                         text = if (isEn) "Puranas" else "पुराण संग्रह",
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.secondary,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
                     IconButton(onClick = onOpenBookmarks) {
                         Icon(
                             painter = painterResource(if (anyBookmarks) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
-                            contentDescription = if (isEn) "Bookmarks" else "बुकमार्क",
+                            contentDescription = if (isEn) "Saved Shlokas" else "सहेजे श्लोक",
                             tint = if (anyBookmarks) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp)
                         )
@@ -136,7 +142,7 @@ fun PuranaHubScreen(
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item(key = "ph_intro") {
@@ -147,7 +153,7 @@ fun PuranaHubScreen(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f))
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
@@ -158,13 +164,14 @@ fun PuranaHubScreen(
                                 "${hubCatalog.totalPuranas.formatForLanguage(prefs.language)} महापुराण • ${hubCatalog.totalShlokas.formatForLanguage(prefs.language)} श्लोक"
                             },
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.secondary
+                            color = MaterialTheme.colorScheme.secondary,
+                            textAlign = TextAlign.Center
                         )
                         Text(
                             text = if (isEn) {
-                                "Original Sanskrit (GRETIL, Devanagari + IAST) • Public-domain English tabs where available"
+                                "$fourLangCount complete in 4 languages (SA/HI/EN/GU machine-translated) • Remaining in Sanskrit (GRETIL)"
                             } else {
-                                "मूल संस्कृत (GRETIL, देवनागरी + रोमन) • जहाँ उपलब्ध हो वहाँ सार्वजनिक डोमेन अंग्रेज़ी अनुवाद सहित"
+                                "${fourLangCount.formatForLanguage(prefs.language)} पुराण 4 भाषाओं (संस्कृत/हिन्दी/EN/गुजराती मशीन अनुवाद) में पूर्ण • शेष मूल संस्कृत (GRETIL)"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -173,28 +180,35 @@ fun PuranaHubScreen(
                     }
                 }
             }
-            itemsIndexed(hubCatalog.puranas, key = { _, p -> p.id }) { idx, p ->
+            itemsIndexed(hubCatalog.puranas, key = { _, p -> p.id }) { _, p ->
+                val isComplete4Lang = p.isFourLangComplete
+                val savedCount = bookmarkStore.savedCountForPurana(p.id)
+                val lastP = bookmarkStore.latestProgressForPurana(p.id)
                 OutlinedCard(
                     modifier = Modifier.fillMaxWidth().clickable { onSelectPurana(p) },
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(
-                        width = if (p.hasEnglish) 1.5.dp else 1.dp,
-                        color = if (p.hasEnglish) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.75f) else MaterialTheme.colorScheme.outlineVariant
+                        width = if (isComplete4Lang) 1.25.dp else 1.dp,
+                        color = if (isComplete4Lang) {
+                            MaterialTheme.colorScheme.tertiary.copy(alpha = 0.58f)
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        }
                     ),
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 13.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(13.dp))
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(12.dp))
                                 .background(
-                                    if (p.hasEnglish) Color(0xFF4A1F12)
-                                    else Color(0xFF3A1E24)
+                                    if (isComplete4Lang) Color(0xFF4A1F12)
+                                    else Color(0xFF332127)
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
@@ -217,41 +231,25 @@ fun PuranaHubScreen(
                             Image(
                                 painter = painterResource(iconRes),
                                 contentDescription = if (isEn) p.titleEn else p.titleHi,
-                                modifier = Modifier.size(36.dp)
+                                modifier = Modifier.size(34.dp)
                             )
                         }
-                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = if (isEn) p.titleEn else p.titleHi,
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false)
-                                )
-                                if (p.hasEnglish) {
-                                    Surface(
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = MaterialTheme.colorScheme.primaryContainer
-                                    ) {
-                                        Text(
-                                            text = if (isEn) "SA + EN" else "संस्कृत + EN",
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                            color = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                        )
-                                    }
-                                }
-                            }
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = if (isEn) p.titleEn else p.titleHi,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontSize = 15.5.sp,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                color = MaterialTheme.colorScheme.secondary,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
                             Text(
                                 text = if (isEn) p.descEn else p.descHi,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
@@ -263,13 +261,92 @@ fun PuranaHubScreen(
                                     "${bPart}${p.chaptersCount.formatForLanguage(prefs.language)} अध्याय • ${p.shlokasCount.formatForLanguage(prefs.language)} श्लोक"
                                 },
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.tertiary
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
                             )
-                            val lastP = bookmarkStore.progressFor(BookmarkStore.puranaSaTrack(p.id))
-                                ?: bookmarkStore.progressFor(BookmarkStore.puranaEnTrack(p.id))
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                modifier = Modifier.padding(top = 1.dp)
+                            ) {
+                                if (isComplete4Lang) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f),
+                                        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f))
+                                    ) {
+                                        Text(
+                                            text = if (isEn) "4-LANG • 100%" else "4-भाषा • १००%",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            ),
+                                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                } else {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                                    ) {
+                                        Text(
+                                            text = if (isEn) "SA" else "संस्कृत",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Medium
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                                if (p.hasEnglish) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                                    ) {
+                                        Text(
+                                            text = "PD EN",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Medium
+                                            ),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                                if (savedCount > 0) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_bookmark),
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(10.dp)
+                                            )
+                                            Text(
+                                                text = if (isEn) "$savedCount saved" else "${savedCount.formatForLanguage(prefs.language)} सहेजे",
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    fontSize = 10.sp,
+                                                    fontWeight = FontWeight.SemiBold
+                                                ),
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                             if (lastP != null) {
                                 Text(
-                                    text = if (isEn) "Last: ${lastP.titleEn}" else "अंतिम: ${lastP.titleHi}",
+                                    text = if (isEn) "Last: ${lastP.shortRef(true)}" else "अंतिम: ${lastP.shortRef(false)}",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                     color = MaterialTheme.colorScheme.primary,
                                     maxLines = 1,
@@ -277,7 +354,7 @@ fun PuranaHubScreen(
                                 )
                             }
                         }
-                        Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                        Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -301,10 +378,14 @@ fun PuranaHubScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SanskritPuranaBooksScreen(
+    puranaId: String,
     puranaIndex: SanskritPuranaIndex,
+    bookmarkStore: BookmarkStore,
     prefs: AppPreferences,
     onBack: () -> Unit,
     onSelectBook: (SanskritPuranaBookSummary) -> Unit,
+    onResumeBookmark: (BookmarkEntry) -> Unit,
+    onOpenBookmarks: () -> Unit,
     englishTabLabel: String = "English",
     onSwitchToEnglish: (() -> Unit)? = null,
     onToggleLanguage: () -> Unit,
@@ -312,6 +393,10 @@ fun SanskritPuranaBooksScreen(
     onToggleDarkMode: () -> Unit
 ) {
     val isEn = prefs.language == AppLanguage.ENGLISH
+    val lastSa = bookmarkStore.progressFor(BookmarkStore.puranaSaTrack(puranaId))
+    val savedForPurana = remember(bookmarkStore.bookmarks, puranaId) {
+        bookmarkStore.bookmarksForPurana(puranaId)
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -323,23 +408,31 @@ fun SanskritPuranaBooksScreen(
                 title = {
                     Text(
                         text = if (isEn) puranaIndex.titleEn else puranaIndex.titleHi,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.secondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
+                    IconButton(onClick = onOpenBookmarks, modifier = Modifier.size(38.dp)) {
+                        Icon(
+                            painter = painterResource(if (savedForPurana.isNotEmpty() || lastSa != null) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                            contentDescription = if (isEn) "Saved Shlokas" else "सहेजे श्लोक",
+                            tint = if (savedForPurana.isNotEmpty() || lastSa != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
                     LanguageToggleChip(currentLanguage = prefs.language, onToggle = onToggleLanguage)
-                    IconButton(onClick = onOpenSettings) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) }
-                    IconButton(onClick = onToggleDarkMode) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary) }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp)) }
+                    IconButton(onClick = onToggleDarkMode, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(19.dp)) }
                 }
             )
         }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             if (onSwitchToEnglish != null) {
@@ -350,16 +443,49 @@ fun SanskritPuranaBooksScreen(
                             onClick = {},
                             shape = SegmentedButtonDefaults.itemShape(0, 2)
                         ) {
-                            Text(if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)", maxLines = 1)
+                            Text(
+                                text = if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)",
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         SegmentedButton(
                             selected = false,
                             onClick = onSwitchToEnglish,
                             shape = SegmentedButtonDefaults.itemShape(1, 2)
                         ) {
-                            Text(englishTabLabel, maxLines = 1)
+                            Text(
+                                text = englishTabLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
+                }
+            }
+            if (lastSa != null) {
+                item(key = "sp_continue_card") {
+                    ContinueReadingCard(
+                        entry = lastSa,
+                        language = prefs.language,
+                        compactRefOnly = true,
+                        onResume = { onResumeBookmark(lastSa) }
+                    )
+                }
+            }
+            if (savedForPurana.isNotEmpty()) {
+                item(key = "sp_saved_shelf") {
+                    PuranaSavedShelfCard(
+                        savedEntries = savedForPurana,
+                        language = prefs.language,
+                        onJumpTo = onResumeBookmark,
+                        onRemove = { bookmarkStore.removeBookmark(it) },
+                        onViewAll = onOpenBookmarks
+                    )
                 }
             }
             item(key = "sp_intro") {
@@ -394,10 +520,16 @@ fun SanskritPuranaBooksScreen(
                 }
             }
             items(puranaIndex.books, key = { it.book }) { book ->
+                val isLastBook = lastSa?.parvaOrBook == book.book
+                val savedInBook = bookmarkStore.savedCountForBook(puranaId, book.book, "purana_sa")
                 OutlinedCard(
                     modifier = Modifier.fillMaxWidth().clickable { onSelectBook(book) },
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    border = BorderStroke(
+                        if (isLastBook) 1.3.dp else 1.dp,
+                        if (isLastBook) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.72f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    ),
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Row(
@@ -406,13 +538,16 @@ fun SanskritPuranaBooksScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Box(
-                            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.85f)),
+                            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(
+                                if (isLastBook) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.8f)
+                                else MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.85f)
+                            ),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = book.book.formatForLanguage(prefs.language),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.secondary
+                                color = if (isLastBook) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
                             )
                         }
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -432,6 +567,53 @@ fun SanskritPuranaBooksScreen(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.tertiary
                             )
+                            if (isLastBook || savedInBook > 0) {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(top = 2.dp)
+                                ) {
+                                    if (isLastBook) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+                                        ) {
+                                            Text(
+                                                text = if (isEn) "Last • ${lastSa?.shortRef(true).orEmpty()}" else "अंतिम • ${lastSa?.shortRef(false).orEmpty()}",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.primary,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                    }
+                                    if (savedInBook > 0) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(R.drawable.ic_bookmark),
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(10.dp)
+                                                )
+                                                Text(
+                                                    text = if (isEn) "$savedInBook saved" else "${savedInBook.formatForLanguage(prefs.language)} सहेजे",
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                         Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                     }
@@ -444,12 +626,17 @@ fun SanskritPuranaBooksScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SanskritPuranaChaptersScreen(
+    puranaId: String,
     puranaTitle: String,
     bookSummary: SanskritPuranaBookSummary,
     book: SanskritPuranaBook,
+    bookmarkStore: BookmarkStore,
     prefs: AppPreferences,
     onBack: () -> Unit,
     onSelectChapter: (Int) -> Unit,
+    onResumeBookmark: (BookmarkEntry) -> Unit,
+    onOpenBookmarks: () -> Unit,
+    showPuranaSavedShelf: Boolean = false,
     englishTabLabel: String = "English",
     onSwitchToEnglish: (() -> Unit)? = null,
     onToggleLanguage: () -> Unit,
@@ -457,6 +644,13 @@ fun SanskritPuranaChaptersScreen(
     onToggleDarkMode: () -> Unit
 ) {
     val isEn = prefs.language == AppLanguage.ENGLISH
+    val lastSa = bookmarkStore.progressFor(BookmarkStore.puranaSaTrack(puranaId))
+    val savedForPurana = remember(bookmarkStore.bookmarks, puranaId, bookSummary.book) {
+        if (showPuranaSavedShelf) bookmarkStore.bookmarksForPurana(puranaId)
+        else bookmarkStore.bookmarks.filter {
+            it.puranaId == puranaId && it.kind == "purana_sa" && it.parvaOrBook == bookSummary.book
+        }
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -468,23 +662,31 @@ fun SanskritPuranaChaptersScreen(
                 title = {
                     Text(
                         text = if (bookSummary.nameEn == puranaTitle || bookSummary.nameSa == puranaTitle) puranaTitle else "$puranaTitle • ${if (isEn) bookSummary.nameEn else bookSummary.nameSa}",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.secondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
+                    IconButton(onClick = onOpenBookmarks, modifier = Modifier.size(38.dp)) {
+                        Icon(
+                            painter = painterResource(if (savedForPurana.isNotEmpty() || lastSa != null) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                            contentDescription = if (isEn) "Saved Shlokas" else "सहेजे श्लोक",
+                            tint = if (savedForPurana.isNotEmpty() || lastSa != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
                     LanguageToggleChip(currentLanguage = prefs.language, onToggle = onToggleLanguage)
-                    IconButton(onClick = onOpenSettings) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) }
-                    IconButton(onClick = onToggleDarkMode) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary) }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp)) }
+                    IconButton(onClick = onToggleDarkMode, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(19.dp)) }
                 }
             )
         }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (onSwitchToEnglish != null) {
@@ -495,16 +697,49 @@ fun SanskritPuranaChaptersScreen(
                             onClick = {},
                             shape = SegmentedButtonDefaults.itemShape(0, 2)
                         ) {
-                            Text(if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)", maxLines = 1)
+                            Text(
+                                text = if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)",
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         SegmentedButton(
                             selected = false,
                             onClick = onSwitchToEnglish,
                             shape = SegmentedButtonDefaults.itemShape(1, 2)
                         ) {
-                            Text(englishTabLabel, maxLines = 1)
+                            Text(
+                                text = englishTabLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
+                }
+            }
+            if (lastSa != null) {
+                item(key = "spc_continue_card") {
+                    ContinueReadingCard(
+                        entry = lastSa,
+                        language = prefs.language,
+                        compactRefOnly = true,
+                        onResume = { onResumeBookmark(lastSa) }
+                    )
+                }
+            }
+            if (savedForPurana.isNotEmpty()) {
+                item(key = "spc_saved_shelf") {
+                    PuranaSavedShelfCard(
+                        savedEntries = savedForPurana,
+                        language = prefs.language,
+                        onJumpTo = onResumeBookmark,
+                        onRemove = { bookmarkStore.removeBookmark(it) },
+                        onViewAll = onOpenBookmarks
+                    )
                 }
             }
             item(key = "spc_header") {
@@ -524,10 +759,17 @@ fun SanskritPuranaChaptersScreen(
                 }
             }
             itemsIndexed(book.ch, key = { _, ch -> ch.c }) { idx, ch ->
+                val isLastCh = lastSa?.parvaOrBook == bookSummary.book && lastSa.chapterIndex == idx
+                val savedInCh = bookmarkStore.savedCountForChapter(puranaId, bookSummary.book, idx, "purana_sa")
+                val hasTr = ch.v.any { it.hi.isNotBlank() || it.en.isNotBlank() || it.gu.isNotBlank() }
                 OutlinedCard(
                     modifier = Modifier.fillMaxWidth().clickable { onSelectChapter(idx) },
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    border = BorderStroke(
+                        if (isLastCh) 1.3.dp else 1.dp,
+                        if (isLastCh) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.72f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    ),
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Row(
@@ -535,21 +777,63 @@ fun SanskritPuranaChaptersScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (isEn) "Adhyaya ${ch.c}" else "अध्याय ${ch.c.formatForLanguage(prefs.language)}",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = MaterialTheme.colorScheme.secondary
-                            )
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = if (isEn) "Adhyaya ${ch.c}" else "अध्याय ${ch.c.formatForLanguage(prefs.language)}",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                                if (isLastCh) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+                                    ) {
+                                        Text(
+                                            text = if (isEn) "Last" else "अंतिम",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                        )
+                                    }
+                                }
+                                if (savedInCh > 0) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f)
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_bookmark),
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(10.dp)
+                                            )
+                                            Text(
+                                                text = savedInCh.formatForLanguage(prefs.language),
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.onTertiaryContainer
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                             Text(
                                 text = buildString {
                                     append(if (isEn) "${ch.v.size} shlokas" else "${ch.v.size.formatForLanguage(prefs.language)} श्लोक")
-                                    if (ch.v.any { it.hi.isNotBlank() || it.en.isNotBlank() || it.gu.isNotBlank() }) {
-                                        append(if (isEn) " • HI/EN/GU (Machine-translated)" else " • हिन्दी/EN/गुजराती (मशीन अनुवाद)")
+                                    if (hasTr) {
+                                        append(if (isEn) " • HI/EN/GU (AI)" else " • हिन्दी/EN/गुजराती (AI)")
                                     }
                                 },
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (ch.v.any { it.hi.isNotBlank() || it.en.isNotBlank() || it.gu.isNotBlank() }) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                color = if (hasTr) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
@@ -603,6 +887,15 @@ fun SanskritPuranaReaderScreen(
         val refHi = if (v.n > 0) {
             "${bookSummary.book.formatForLanguage(AppLanguage.HINDI)}.${chapter.c.formatForLanguage(AppLanguage.HINDI)}.${v.n.formatForLanguage(AppLanguage.HINDI)}"
         } else "अध्याय ${chapter.c.formatForLanguage(AppLanguage.HINDI)}"
+        val (trSnippet, trLang) = when {
+            isEn && showEnglish && v.en.isNotBlank() -> v.en.replace('\n', ' ').take(120) to "en"
+            !isEn && showHindi && v.hi.isNotBlank() -> v.hi.replace('\n', ' ').take(120) to "hi"
+            showEnglish && v.en.isNotBlank() -> v.en.replace('\n', ' ').take(120) to "en"
+            showHindi && v.hi.isNotBlank() -> v.hi.replace('\n', ' ').take(120) to "hi"
+            showGujarati && v.gu.isNotBlank() -> v.gu.replace('\n', ' ').take(120) to "gu"
+            v.r.isNotBlank() -> v.r.replace('\n', ' ').take(110) to "iast"
+            else -> "" to ""
+        }
         return BookmarkEntry(
             id = "purana_sa|$puranaId|${bookSummary.book}|$chapterIndex|$idx",
             kind = "purana_sa",
@@ -610,10 +903,17 @@ fun SanskritPuranaReaderScreen(
             parvaOrBook = bookSummary.book,
             chapterIndex = chapterIndex,
             itemIndex = idx,
+            verseNumber = v.n,
             titleEn = "$puranaTitleEn • $refEn",
             titleHi = "$puranaTitleHi • $refHi",
-            snippet = v.s.replace('\n', ' ').take(72)
+            snippet = v.s.replace('\n', ' ').take(90),
+            translationSnippet = trSnippet,
+            translationLang = trLang
         )
+    }
+
+    val savedIndices = remember(bookmarkStore.bookmarks, puranaId, bookSummary.book, chapterIndex) {
+        bookmarkStore.savedItemIndices("purana_sa", puranaId, bookSummary.book, chapterIndex)
     }
 
     val topVerseIdx by remember(chapter.v.size) {
@@ -830,11 +1130,16 @@ fun SanskritPuranaReaderScreen(
                 val trSize = (prefs.fontSizeSp - 5.5f).coerceAtLeast(14f)
                 val rmSize = (prefs.fontSizeSp - 6f).coerceAtLeast(13f)
                 val isSpeaking = ttsManager.isActive && ttsManager.currentItemIndex == idx
+                val isSaved = idx in savedIndices
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            if (isSpeaking) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f) else Color.Transparent,
+                            when {
+                                isSpeaking -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+                                isSaved -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f)
+                                else -> Color.Transparent
+                            },
                             RoundedCornerShape(12.dp)
                         )
                         .clickable { selectedVerse = verse }
@@ -842,17 +1147,36 @@ fun SanskritPuranaReaderScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(if (hasTranslations) 10.dp else 6.dp)
                 ) {
-                    if (hasTranslations && verse.n > 0) {
+                    if ((hasTranslations && verse.n > 0) || isSaved) {
                         Surface(
                             shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                            color = if (isSaved) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.8f)
+                            else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
                         ) {
-                            Text(
-                                text = if (isEn) "${bookSummary.book}.${chapter.c}.${verse.n}" else "॥ ${bookSummary.book.formatForLanguage(prefs.language)}.${chapter.c.formatForLanguage(prefs.language)}.${verse.n.formatForLanguage(prefs.language)} ॥",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp)
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                if (isSaved) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_bookmark),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(12.dp)
+                                    )
+                                }
+                                Text(
+                                    text = if (verse.n > 0) {
+                                        if (isEn) "${bookSummary.book}.${chapter.c}.${verse.n}"
+                                        else "॥ ${bookSummary.book.formatForLanguage(prefs.language)}.${chapter.c.formatForLanguage(prefs.language)}.${verse.n.formatForLanguage(prefs.language)} ॥"
+                                    } else {
+                                        if (isEn) "Saved" else "सहेजा"
+                                    },
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                            }
                         }
                     }
                     Text(
@@ -988,10 +1312,14 @@ fun SanskritPuranaReaderScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PuranaBooksScreen(
+    puranaId: String,
     puranaIndex: PuranaIndex,
+    bookmarkStore: BookmarkStore,
     prefs: AppPreferences,
     onBack: () -> Unit,
     onSelectBook: (PuranaBookSummary) -> Unit,
+    onResumeBookmark: (BookmarkEntry) -> Unit,
+    onOpenBookmarks: () -> Unit,
     englishTabLabel: String = "English",
     onSwitchToSanskrit: (() -> Unit)? = null,
     onToggleLanguage: () -> Unit,
@@ -999,6 +1327,10 @@ fun PuranaBooksScreen(
     onToggleDarkMode: () -> Unit
 ) {
     val isEn = prefs.language == AppLanguage.ENGLISH
+    val lastEn = bookmarkStore.progressFor(BookmarkStore.puranaEnTrack(puranaId))
+    val savedForPurana = remember(bookmarkStore.bookmarks, puranaId) {
+        bookmarkStore.bookmarksForPurana(puranaId)
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -1010,22 +1342,31 @@ fun PuranaBooksScreen(
                 title = {
                     Text(
                         text = if (isEn) puranaIndex.titleEn else puranaIndex.titleHi,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.secondary,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
+                    IconButton(onClick = onOpenBookmarks, modifier = Modifier.size(38.dp)) {
+                        Icon(
+                            painter = painterResource(if (savedForPurana.isNotEmpty() || lastEn != null) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                            contentDescription = if (isEn) "Saved Shlokas" else "सहेजे श्लोक",
+                            tint = if (savedForPurana.isNotEmpty() || lastEn != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
                     LanguageToggleChip(currentLanguage = prefs.language, onToggle = onToggleLanguage)
-                    IconButton(onClick = onOpenSettings) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) }
-                    IconButton(onClick = onToggleDarkMode) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary) }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp)) }
+                    IconButton(onClick = onToggleDarkMode, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(19.dp)) }
                 }
             )
         }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             if (onSwitchToSanskrit != null) {
@@ -1036,16 +1377,49 @@ fun PuranaBooksScreen(
                             onClick = onSwitchToSanskrit,
                             shape = SegmentedButtonDefaults.itemShape(0, 2)
                         ) {
-                            Text(if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)", maxLines = 1)
+                            Text(
+                                text = if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)",
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         SegmentedButton(
                             selected = true,
                             onClick = {},
                             shape = SegmentedButtonDefaults.itemShape(1, 2)
                         ) {
-                            Text(englishTabLabel, maxLines = 1)
+                            Text(
+                                text = englishTabLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
+                }
+            }
+            if (lastEn != null) {
+                item(key = "pe_continue_card") {
+                    ContinueReadingCard(
+                        entry = lastEn,
+                        language = prefs.language,
+                        compactRefOnly = true,
+                        onResume = { onResumeBookmark(lastEn) }
+                    )
+                }
+            }
+            if (savedForPurana.isNotEmpty()) {
+                item(key = "pe_saved_shelf") {
+                    PuranaSavedShelfCard(
+                        savedEntries = savedForPurana,
+                        language = prefs.language,
+                        onJumpTo = onResumeBookmark,
+                        onRemove = { bookmarkStore.removeBookmark(it) },
+                        onViewAll = onOpenBookmarks
+                    )
                 }
             }
             item(key = "p_intro") {
@@ -1075,10 +1449,16 @@ fun PuranaBooksScreen(
                 }
             }
             items(puranaIndex.books, key = { it.book }) { book ->
+                val isLastBook = lastEn?.parvaOrBook == book.book
+                val savedInBook = bookmarkStore.savedCountForBook(puranaId, book.book, "purana_en")
                 OutlinedCard(
                     modifier = Modifier.fillMaxWidth().clickable { onSelectBook(book) },
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    border = BorderStroke(
+                        if (isLastBook) 1.3.dp else 1.dp,
+                        if (isLastBook) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.72f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    ),
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Row(
@@ -1116,6 +1496,36 @@ fun PuranaBooksScreen(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.tertiary
                             )
+                            if (isLastBook || savedInBook > 0) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 2.dp)) {
+                                    if (isLastBook) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+                                        ) {
+                                            Text(
+                                                text = if (isEn) "Last" else "अंतिम",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                    if (savedInBook > 0) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f)
+                                        ) {
+                                            Text(
+                                                text = if (isEn) "$savedInBook saved" else "${savedInBook.formatForLanguage(prefs.language)} सहेजे",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
                         Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                     }
@@ -1128,11 +1538,16 @@ fun PuranaBooksScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PuranaChaptersScreen(
+    puranaId: String,
     bookSummary: PuranaBookSummary,
     book: PuranaBook,
+    bookmarkStore: BookmarkStore,
     prefs: AppPreferences,
     onBack: () -> Unit,
     onSelectChapter: (Int) -> Unit,
+    onResumeBookmark: (BookmarkEntry) -> Unit,
+    onOpenBookmarks: () -> Unit,
+    showPuranaSavedShelf: Boolean = false,
     titleOverride: String? = null,
     attributionOverride: String? = null,
     englishTabLabel: String = "English",
@@ -1142,6 +1557,13 @@ fun PuranaChaptersScreen(
     onToggleDarkMode: () -> Unit
 ) {
     val isEn = prefs.language == AppLanguage.ENGLISH
+    val lastEn = bookmarkStore.progressFor(BookmarkStore.puranaEnTrack(puranaId))
+    val savedForPurana = remember(bookmarkStore.bookmarks, puranaId, bookSummary.book) {
+        if (showPuranaSavedShelf) bookmarkStore.bookmarksForPurana(puranaId)
+        else bookmarkStore.bookmarks.filter {
+            it.puranaId == puranaId && it.kind == "purana_en" && it.parvaOrBook == bookSummary.book
+        }
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -1153,23 +1575,31 @@ fun PuranaChaptersScreen(
                 title = {
                     Text(
                         text = titleOverride ?: if (isEn) bookSummary.nameEn else bookSummary.nameSa,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.secondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 },
                 actions = {
+                    IconButton(onClick = onOpenBookmarks, modifier = Modifier.size(38.dp)) {
+                        Icon(
+                            painter = painterResource(if (savedForPurana.isNotEmpty() || lastEn != null) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                            contentDescription = if (isEn) "Saved Shlokas" else "सहेजे श्लोक",
+                            tint = if (savedForPurana.isNotEmpty() || lastEn != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
                     LanguageToggleChip(currentLanguage = prefs.language, onToggle = onToggleLanguage)
-                    IconButton(onClick = onOpenSettings) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) }
-                    IconButton(onClick = onToggleDarkMode) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary) }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(R.drawable.ic_text_size), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(19.dp)) }
+                    IconButton(onClick = onToggleDarkMode, modifier = Modifier.size(38.dp)) { Icon(painter = painterResource(if (prefs.isDarkMode) R.drawable.ic_light_mode else R.drawable.ic_dark_mode), contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(19.dp)) }
                 }
             )
         }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (onSwitchToSanskrit != null) {
@@ -1180,16 +1610,49 @@ fun PuranaChaptersScreen(
                             onClick = onSwitchToSanskrit,
                             shape = SegmentedButtonDefaults.itemShape(0, 2)
                         ) {
-                            Text(if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)", maxLines = 1)
+                            Text(
+                                text = if (isEn) "Sanskrit (GRETIL)" else "संस्कृत (GRETIL)",
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         SegmentedButton(
                             selected = true,
                             onClick = {},
                             shape = SegmentedButtonDefaults.itemShape(1, 2)
                         ) {
-                            Text(englishTabLabel, maxLines = 1)
+                            Text(
+                                text = englishTabLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
+                }
+            }
+            if (lastEn != null) {
+                item(key = "pec_continue_card") {
+                    ContinueReadingCard(
+                        entry = lastEn,
+                        language = prefs.language,
+                        compactRefOnly = true,
+                        onResume = { onResumeBookmark(lastEn) }
+                    )
+                }
+            }
+            if (savedForPurana.isNotEmpty()) {
+                item(key = "pec_saved_shelf") {
+                    PuranaSavedShelfCard(
+                        savedEntries = savedForPurana,
+                        language = prefs.language,
+                        onJumpTo = onResumeBookmark,
+                        onRemove = { bookmarkStore.removeBookmark(it) },
+                        onViewAll = onOpenBookmarks
+                    )
                 }
             }
             if (!attributionOverride.isNullOrBlank()) {
@@ -1222,10 +1685,16 @@ fun PuranaChaptersScreen(
                 }
             }
             itemsIndexed(book.ch, key = { _, ch -> ch.c }) { idx, ch ->
+                val isLastCh = lastEn?.parvaOrBook == bookSummary.book && lastEn.chapterIndex == idx
+                val savedInCh = bookmarkStore.savedCountForChapter(puranaId, bookSummary.book, idx, "purana_en")
                 OutlinedCard(
                     modifier = Modifier.fillMaxWidth().clickable { onSelectChapter(idx) },
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    border = BorderStroke(
+                        if (isLastCh) 1.3.dp else 1.dp,
+                        if (isLastCh) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.72f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    ),
                     colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Row(
@@ -1233,12 +1702,43 @@ fun PuranaChaptersScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = ch.t,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.weight(1f)
-                        )
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = ch.t,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                            if (isLastCh || savedInCh > 0) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    if (isLastCh) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+                                        ) {
+                                            Text(
+                                                text = if (isEn) "Last" else "अंतिम",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                    if (savedInCh > 0) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f)
+                                        ) {
+                                            Text(
+                                                text = if (isEn) "$savedInCh saved" else "${savedInCh.formatForLanguage(prefs.language)} सहेजे",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         Icon(painter = painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                     }
                 }
@@ -1279,10 +1779,15 @@ fun PuranaReaderScreen(
         parvaOrBook = bookSummary.book,
         chapterIndex = chapterIndex,
         itemIndex = idx,
+        verseNumber = idx + 1,
         titleEn = "${bookSummary.nameEn} • ${chapter.t} (§${idx + 1})",
         titleHi = "${bookSummary.nameSa} (EN) • ${chapter.c.formatForLanguage(AppLanguage.HINDI)} (§${idx + 1})",
-        snippet = para.take(72)
+        snippet = para.take(110)
     )
+
+    val savedIndices = remember(bookmarkStore.bookmarks, puranaId, bookSummary.book, chapterIndex) {
+        bookmarkStore.savedItemIndices("purana_en", puranaId, bookSummary.book, chapterIndex)
+    }
 
     val topParaIdx by remember(chapter.p.size) {
         derivedStateOf { (listState.firstVisibleItemIndex - 1).coerceIn(0, (chapter.p.lastIndex).coerceAtLeast(0)) }
@@ -1409,6 +1914,7 @@ fun PuranaReaderScreen(
             }
             itemsIndexed(chapter.p, key = { idx, _ -> idx }) { idx, para ->
                 val isSpeaking = ttsManager.isActive && ttsManager.currentItemIndex == idx
+                val isSaved = idx in savedIndices
                 Text(
                     text = para,
                     style = MaterialTheme.typography.bodyLarge.copy(fontSize = proseSize.sp, lineHeight = (proseSize * 1.62f).sp),
@@ -1416,10 +1922,14 @@ fun PuranaReaderScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            if (isSpeaking) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f) else Color.Transparent,
+                            when {
+                                isSpeaking -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+                                isSaved -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+                                else -> Color.Transparent
+                            },
                             RoundedCornerShape(10.dp)
                         )
-                        .padding(horizontal = if (isSpeaking) 6.dp else 0.dp, vertical = if (isSpeaking) 4.dp else 0.dp)
+                        .padding(horizontal = if (isSpeaking || isSaved) 6.dp else 0.dp, vertical = if (isSpeaking || isSaved) 4.dp else 0.dp)
                 )
             }
             item(key = "vp_ftr") {

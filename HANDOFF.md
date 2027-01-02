@@ -20,14 +20,17 @@ Use this file to resume cleanly in a fresh conversation without relying on chat 
 - Connected phone: **Realme RMX5261** (`720x1570`) over Wi-Fi ADB. mDNS serial contains a space: `adb-3L366H00KP900000-q2JV4D (2)._adb-tls-connect._tcp`. Always start server, poll up to 10s for `q2JV4D.*\tdevice\b`, and parse serial via `($line.Line -split "\`t")[0].Trim()`.
 - PowerShell 5.1 shell: no `&&`/`||` chaining (use `;` + check `$LASTEXITCODE`). Write complex JS/regex logic in `.mjs` files instead of double-quoted `node -e`.
 
-## Current Release: `v2.4.0` (`versionCode = 30`)
-APK: `c:\dev\ALL\BhaktiSangrah-v2.4.0.apk`
+## Current Release: `v2.5.0` (`versionCode = 31`)
+APK: `c:\dev\ALL\BhaktiSangrah-v2.5.0.apk`
 Private GitHub repo: `https://github.com/mthanki/bhakti-sangrah` (`main`, `.env.local` and `*.apk` gitignored).
 
-### Bookmarks & Auto-Saved Reading Progress
+### Bookmarks, Saved Shlokas Shelf & Auto-Saved Reading Progress
 - `BookmarkStore.kt` + `BookmarksSheet.kt` (`SharedPreferences` JSON via `kotlinx.serialization`, 100% offline, zero permissions).
-- Tracks **auto-saved reading progress (`lastRead`)** + **manual pinned bookmarks** across **Bhagavad Gita**, **Mahabharata (BORI SA & KMG EN)**, and **all 13 Mahapuranas (SA & PD EN tabs)** — **intentionally excluded from Hanuman Chalisa & Bajrang Baan** (`ReaderScreen.kt` untouched).
-- Entry points: Ribbon icon in `HomeScreen`, `GitaChaptersScreen`, `MbhParvasScreen`, `PuranaHubScreen`, every reader TopAppBar, and inside `ShlokaDetailDialog`; `ContinueReadingCard` banners on Gita/MBH hub screens; inline `"Last: ..."` progress label on started Purana cards.
+- Tracks **auto-saved reading progress (`lastRead`)** + **saved individual shlokas (`bookmarks`, up to 500)** incl. `verseNumber`, Sanskrit snippet, active `translationSnippet`/`translationLang`, and timestamp across **Bhagavad Gita**, **Mahabharata (BORI SA & KMG EN)**, and **all 13 Mahapuranas (SA & PD EN tabs)** — **intentionally excluded from Hanuman Chalisa & Bajrang Baan** (`ReaderScreen.kt` untouched).
+- `BookmarksSheet` now has **Saved (`N`)** & **Progress (`N`)** tabs with source filter chips (`All`/`Puranas`/`Mahabharata`/`Gita`), relative timestamps, 1-tap jump straight to chapter & verse, and 1-tap unsave.
+- **Per-Purana Continue & Saved Shelf**: `SanskritPuranaBooksScreen`, `SanskritPuranaChaptersScreen`, `PuranaBooksScreen`, and `PuranaChaptersScreen` display a crisp **`Continue · 1.4.31`** card (`compactRefOnly`), an inline `PuranaSavedShelfCard` (up to 3 saved shlokas + `View all`), `Last` / saved-count highlights on matching parts/chapters, and subtle tinted highlights + bookmark badges on saved verses inside readers.
+- **Honest Purana Hub Completion Badges (`v2.5.0`)**: `PuranaHubEntry.isFourLangComplete` (`hasFourLang` optional catalog flag + verified 5 complete IDs) drives calm `4-LANG • 100%` badges & subtle borders for complete Puranas; untranslated Puranas (incl. Markandeya with PD EN prose) use calm neutral borders + `SA` (plus neutral `PD EN` where applicable). Full-width wrapped titles/descriptions (`maxLines = 2`) eliminate `360dp` truncation (`Markandeya Pu...`, `Pargiter 1904 ...`).
+- Entry points: Ribbon icon in `HomeScreen`, `GitaChaptersScreen`, `MbhParvasScreen`, `PuranaHubScreen`, all 4 Purana part/chapter screens, every reader TopAppBar, and inside `ShlokaDetailDialog` (saved-state highlight circle); `ContinueReadingCard` banners on Gita/MBH/Purana screens; compact `"Last: ..."` progress label on started Purana cards.
 
 ### Voice Read-Aloud / Dictation (100% Offline Android `TextToSpeech`)
 - Uses `<queries>` for `android.intent.action.TTS_SERVICE` — **still zero permissions**.

@@ -534,10 +534,17 @@ fun MbhReaderScreen(
         parvaOrBook = parvaSummary.parva,
         chapterIndex = chapterIndex,
         itemIndex = idx,
+        verseNumber = v.n,
         titleEn = "${parvaSummary.nameEn} • ${chapter.c}.${v.n}",
         titleHi = "${parvaSummary.nameSa} • ${chapter.c.formatForLanguage(AppLanguage.HINDI)}.${v.n.formatForLanguage(AppLanguage.HINDI)}",
-        snippet = v.s.replace('\n', ' ').take(72)
+        snippet = v.s.replace('\n', ' ').take(90),
+        translationSnippet = v.r.replace('\n', ' ').take(110),
+        translationLang = if (v.r.isNotBlank()) "iast" else ""
     )
+
+    val savedIndices = remember(bookmarkStore.bookmarks, parvaSummary.parva, chapterIndex) {
+        bookmarkStore.savedItemIndices("mbh_sa", "", parvaSummary.parva, chapterIndex)
+    }
 
     val topVerseIdx by remember(chapter.v.size) {
         derivedStateOf { (listState.firstVisibleItemIndex - 1).coerceIn(0, (chapter.v.lastIndex).coerceAtLeast(0)) }
@@ -686,11 +693,16 @@ fun MbhReaderScreen(
                 val saSize = (prefs.fontSizeSp - 2.5f).coerceAtLeast(15f)
                 val rmSize = (prefs.fontSizeSp - 6f).coerceAtLeast(13f)
                 val isSpeaking = ttsManager.isActive && ttsManager.currentItemIndex == idx
+                val isSaved = idx in savedIndices
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            if (isSpeaking) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f) else Color.Transparent,
+                            when {
+                                isSpeaking -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+                                isSaved -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f)
+                                else -> Color.Transparent
+                            },
                             RoundedCornerShape(12.dp)
                         )
                         .clickable { selectedVerse = verse }
@@ -698,6 +710,30 @@ fun MbhReaderScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    if (isSaved) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.8f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_bookmark),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(11.dp)
+                                )
+                                Text(
+                                    text = if (isEn) "${chapter.c}.${verse.n}" else "॥ ${chapter.c.formatForLanguage(prefs.language)}.${verse.n.formatForLanguage(prefs.language)} ॥",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                            }
+                        }
+                    }
                     Text(
                         text = verse.s,
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = saSize.sp, lineHeight = (saSize * 1.70f).sp, fontWeight = FontWeight.Medium),
@@ -883,10 +919,15 @@ fun MbhEnReaderScreen(
         parvaOrBook = parvaSummary.parva,
         chapterIndex = sectionIndex,
         itemIndex = idx,
+        verseNumber = idx + 1,
         titleEn = "${parvaSummary.nameEn} • Sec ${section.n} (§${idx + 1})",
         titleHi = "${parvaSummary.nameSa} (EN) • खंड ${section.n} (§${idx + 1})",
-        snippet = para.take(72)
+        snippet = para.take(110)
     )
+
+    val savedIndices = remember(bookmarkStore.bookmarks, parvaSummary.parva, sectionIndex) {
+        bookmarkStore.savedItemIndices("mbh_en", "", parvaSummary.parva, sectionIndex)
+    }
 
     val topParaIdx by remember(section.p.size) {
         derivedStateOf { (listState.firstVisibleItemIndex - 1).coerceIn(0, (section.p.lastIndex).coerceAtLeast(0)) }
@@ -1015,6 +1056,7 @@ fun MbhEnReaderScreen(
             }
             itemsIndexed(section.p, key = { idx, _ -> idx }) { idx, para ->
                 val isSpeaking = ttsManager.isActive && ttsManager.currentItemIndex == idx
+                val isSaved = idx in savedIndices
                 Text(
                     text = para,
                     style = MaterialTheme.typography.bodyLarge.copy(
@@ -1025,10 +1067,14 @@ fun MbhEnReaderScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            if (isSpeaking) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f) else Color.Transparent,
+                            when {
+                                isSpeaking -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+                                isSaved -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
+                                else -> Color.Transparent
+                            },
                             RoundedCornerShape(10.dp)
                         )
-                        .padding(horizontal = if (isSpeaking) 6.dp else 0.dp, vertical = if (isSpeaking) 4.dp else 0.dp)
+                        .padding(horizontal = if (isSpeaking || isSaved) 6.dp else 0.dp, vertical = if (isSpeaking || isSaved) 4.dp else 0.dp)
                 )
             }
             item(key = "en_sec_ftr") {

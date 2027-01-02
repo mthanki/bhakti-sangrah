@@ -96,16 +96,33 @@ fun GitaChapterReaderScreen(
     var showGujarati by remember { mutableStateOf(true) }
     var selectedVerse by remember { mutableStateOf<GitaVerse?>(null) }
 
-    fun buildBookmark(idx: Int, v: GitaVerse): BookmarkEntry = BookmarkEntry(
-        id = "gita|0|$chapterIndex|$idx",
-        kind = "gita",
-        parvaOrBook = 0,
-        chapterIndex = chapterIndex,
-        itemIndex = idx,
-        titleEn = "Bhagavad Gita • ${chapter.chapter}.${v.v}",
-        titleHi = "भगवद्गीता • ${chapter.chapter.formatForLanguage(AppLanguage.HINDI)}.${v.vn}",
-        snippet = v.sa.replace('\n', ' ').take(72)
-    )
+    fun buildBookmark(idx: Int, v: GitaVerse): BookmarkEntry {
+        val (trSnippet, trLang) = when {
+            isEn && showEnglish && v.en.isNotBlank() -> v.en.replace('\n', ' ').take(120) to "en"
+            !isEn && showHindi && v.hi.isNotBlank() -> v.hi.replace('\n', ' ').take(120) to "hi"
+            showEnglish && v.en.isNotBlank() -> v.en.replace('\n', ' ').take(120) to "en"
+            showHindi && v.hi.isNotBlank() -> v.hi.replace('\n', ' ').take(120) to "hi"
+            showGujarati && v.gu.isNotBlank() -> v.gu.replace('\n', ' ').take(120) to "gu"
+            else -> "" to ""
+        }
+        return BookmarkEntry(
+            id = "gita|0|$chapterIndex|$idx",
+            kind = "gita",
+            parvaOrBook = 0,
+            chapterIndex = chapterIndex,
+            itemIndex = idx,
+            verseNumber = v.v,
+            titleEn = "Bhagavad Gita • ${chapter.chapter}.${v.v}",
+            titleHi = "भगवद्गीता • ${chapter.chapter.formatForLanguage(AppLanguage.HINDI)}.${v.vn}",
+            snippet = v.sa.replace('\n', ' ').take(90),
+            translationSnippet = trSnippet,
+            translationLang = trLang
+        )
+    }
+
+    val savedIndices = remember(bookmarkStore.bookmarks, chapterIndex) {
+        bookmarkStore.savedItemIndices("gita", "", 0, chapterIndex)
+    }
 
     val topVerseIdx by remember(chapter.verses.size) {
         derivedStateOf {
@@ -356,11 +373,16 @@ fun GitaChapterReaderScreen(
                 val trSize = (prefs.fontSizeSp - 5.5f).coerceAtLeast(14f)
 
                 val isSpeaking = ttsManager.isActive && ttsManager.currentItemIndex == idx
+                val isSaved = idx in savedIndices
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            if (isSpeaking) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f) else Color.Transparent,
+                            when {
+                                isSpeaking -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+                                isSaved -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f)
+                                else -> Color.Transparent
+                            },
                             RoundedCornerShape(12.dp)
                         )
                         .clickable { selectedVerse = verse }
@@ -370,14 +392,28 @@ fun GitaChapterReaderScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                        color = if (isSaved) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.8f)
+                        else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
                     ) {
-                        Text(
-                            text = if (isEn) "${chapter.chapter}.${verse.v}" else "॥ ${chapter.chapter.formatForLanguage(prefs.language)}.${verse.vn} ॥",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp)
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            if (isSaved) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_bookmark),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            }
+                            Text(
+                                text = if (isEn) "${chapter.chapter}.${verse.v}" else "॥ ${chapter.chapter.formatForLanguage(prefs.language)}.${verse.vn} ॥",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                     }
 
                     // Original Sanskrit shloka

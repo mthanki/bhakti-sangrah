@@ -554,12 +554,16 @@ class MainActivity : ComponentActivity() {
                                 }
                             } else null
                             SanskritPuranaBooksScreen(
+                                puranaId = current.entry.id,
                                 puranaIndex = current.index,
+                                bookmarkStore = bookmarkStore,
                                 prefs = prefs,
                                 onBack = { screen = AppScreen.PuranaHub },
                                 onSelectBook = { summary ->
                                     screen = AppScreen.SanskritPuranaChapters(current.entry, current.index, summary, getSanskritPuranaBook(summary))
                                 },
+                                onResumeBookmark = ::openBookmark,
+                                onOpenBookmarks = { showBookmarks = true },
                                 englishTabLabel = enLabel,
                                 onSwitchToEnglish = switchToEn,
                                 onToggleLanguage = { setLanguage(prefs.language.toggled()) },
@@ -582,9 +586,11 @@ class MainActivity : ComponentActivity() {
                                 }
                             } else null
                             SanskritPuranaChaptersScreen(
+                                puranaId = current.entry.id,
                                 puranaTitle = if (isEn) current.index.titleEn else current.index.titleHi,
                                 bookSummary = current.bookSummary,
                                 book = current.book,
+                                bookmarkStore = bookmarkStore,
                                 prefs = prefs,
                                 onBack = {
                                     screen = if (current.index.books.size == 1) {
@@ -596,6 +602,9 @@ class MainActivity : ComponentActivity() {
                                 onSelectChapter = { chIdx ->
                                     screen = AppScreen.SanskritPuranaReader(current.entry, current.index, current.bookSummary, current.book, chIdx)
                                 },
+                                onResumeBookmark = ::openBookmark,
+                                onOpenBookmarks = { showBookmarks = true },
+                                showPuranaSavedShelf = current.index.books.size == 1,
                                 englishTabLabel = enLabel,
                                 onSwitchToEnglish = switchToEn,
                                 onToggleLanguage = { setLanguage(prefs.language.toggled()) },
@@ -638,10 +647,14 @@ class MainActivity : ComponentActivity() {
                         )
 
                         is AppScreen.PuranaEnBooks -> PuranaBooksScreen(
+                            puranaId = current.entry.id,
                             puranaIndex = current.enIndex,
+                            bookmarkStore = bookmarkStore,
                             prefs = prefs,
                             onBack = { screen = AppScreen.PuranaHub },
                             onSelectBook = { summary -> screen = AppScreen.PuranaEnChapters(current.entry, current.enIndex, summary, getPuranaEnBook(summary)) },
+                            onResumeBookmark = ::openBookmark,
+                            onOpenBookmarks = { showBookmarks = true },
                             englishTabLabel = current.entry.englishTabLabel.ifBlank { "English" },
                             onSwitchToSanskrit = {
                                 val saIdx = getSanskritPuranaIndex(current.entry)
@@ -658,8 +671,10 @@ class MainActivity : ComponentActivity() {
                         )
 
                         is AppScreen.PuranaEnChapters -> PuranaChaptersScreen(
+                            puranaId = current.entry.id,
                             bookSummary = current.bookSummary,
                             book = current.book,
+                            bookmarkStore = bookmarkStore,
                             prefs = prefs,
                             onBack = {
                                 screen = if (current.enIndex.books.size == 1) {
@@ -669,6 +684,9 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             onSelectChapter = { chIdx -> screen = AppScreen.PuranaEnReader(current.entry, current.enIndex, current.bookSummary, current.book, chIdx) },
+                            onResumeBookmark = ::openBookmark,
+                            onOpenBookmarks = { showBookmarks = true },
+                            showPuranaSavedShelf = current.enIndex.books.size == 1,
                             titleOverride = if (current.enIndex.books.size == 1) {
                                 if (isEn) current.enIndex.titleEn else current.enIndex.titleHi
                             } else null,

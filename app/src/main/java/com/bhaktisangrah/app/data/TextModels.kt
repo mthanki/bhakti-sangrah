@@ -246,6 +246,7 @@ data class PuranaHubEntry(
     val descHi: String = "",
     val descEn: String = "",
     val hasWilsonEn: Boolean = false,
+    val hasFourLang: Boolean = false,
     val englishIndexFile: String = "",
     val englishTabLabel: String = "",
     val booksCount: Int = 0,
@@ -255,6 +256,20 @@ data class PuranaHubEntry(
 ) {
     val hasEnglish: Boolean
         get() = englishIndexFile.isNotBlank() || hasWilsonEn
+
+    /** True only when full 4-language (SA/HI/EN/GU) inline translations are verified complete. */
+    val isFourLangComplete: Boolean
+        get() = hasFourLang || id in COMPLETED_FOUR_LANG_IDS
+
+    companion object {
+        private val COMPLETED_FOUR_LANG_IDS = setOf(
+            "vishnu",
+            "garuda",
+            "agni",
+            "bhagavata",
+            "matsya"
+        )
+    }
 }
 
 @Serializable

@@ -18,12 +18,21 @@ data class BookmarkEntry(
     val parvaOrBook: Int = 0, // 1-indexed parva/book number
     val chapterIndex: Int = 0, // 0-indexed chapter/section index
     val itemIndex: Int = 0, // 0-indexed verse/paragraph index
+    val verseNumber: Int = 0, // 1-indexed verse/shloka number (0 if unnumbered/prose)
     val titleEn: String,
     val titleHi: String,
     val snippet: String = "",
+    val translationSnippet: String = "",
+    val translationLang: String = "", // "hi" | "en" | "gu" | "iast" | ""
     val updatedAt: Long = System.currentTimeMillis()
 ) {
     fun localizedTitle(isEn: Boolean): String = if (isEn) titleEn else titleHi.ifBlank { titleEn }
+
+    /** Compact reference extracted after the last bullet separator, e.g. "1.4.31". */
+    fun shortRef(isEn: Boolean): String {
+        val full = localizedTitle(isEn)
+        return full.substringAfterLast(" • ", missingDelimiterValue = full).trim()
+    }
 }
 
 /**
@@ -80,7 +89,7 @@ class BookmarkStore(context: Context) {
         val next = if (exists) {
             bookmarks.filterNot { it.id == entry.id }
         } else {
-            (listOf(entry.copy(updatedAt = System.currentTimeMillis())) + bookmarks).take(200)
+            (listOf(entry.copy(updatedAt = System.currentTimeMillis())) + bookmarks).take(500)
         }
         persistBookmarks(next)
         return !exists
@@ -100,6 +109,46 @@ class BookmarkStore(context: Context) {
     }
 
     fun progressFor(trackKey: String): BookmarkEntry? = progressMap[trackKey]
+
+    /** Most recent reading progress across SA and PD EN editions for a Purana. */
+    fun latestProgressForPurana(puranaId: String): BookmarkEntry? {
+        val sa = progressMap[puranaSaTrack(puranaId)]
+        val en = progressMap[puranaEnTrack(puranaId)]
+        return when {
+            sa == null -> en
+            en == null -> sa
+            sa.updatedAt >= en.updatedAt -> sa
+            else -> en
+        }
+    }
+
+    fun bookmarksForPurana(puranaId: String, kind: String? = null): List<BookmarkEntry> =
+        bookmarks.filter { it.puranaId == puranaId && (kind == null || it.kind == kind) }
+
+    fun savedCountForPurana(puranaId: String): Int =
+        bookmarks.count { it.puranaId == puranaId }
+
+    fun savedCountForBook(puranaId: String, book: Int, kind: String): Int =
+        bookmarks.count { it.puranaId == puranaId && it.parvaOrBook == book && it.kind == kind }
+
+    fun savedCountForChapter(puranaId: String, book: Int, chapterIndex: Int, kind: String): Int =
+        bookmarks.count {
+            it.puranaId == puranaId &&
+                it.parvaOrBook == book &&
+                it.chapterIndex == chapterIndex &&
+                it.kind == kind
+        }
+
+    fun savedItemIndices(kind: String, puranaId: String, parvaOrBook: Int, chapterIndex: Int): Set<Int> =
+        bookmarks.asSequence()
+            .filter {
+                it.kind == kind &&
+                    it.puranaId == puranaId &&
+                    it.parvaOrBook == parvaOrBook &&
+                    it.chapterIndex == chapterIndex
+            }
+            .map { it.itemIndex }
+            .toSet()
 
     fun clearProgress(trackKey: String) {
         if (!progressMap.containsKey(trackKey)) return

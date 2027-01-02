@@ -147,11 +147,19 @@ fun ShlokaDetailDialog(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(CircleShape)
+                                    .background(
+                                        if (isBookmarked) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+                                        else Color.Transparent
+                                    )
                                     .clickable(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = ripple(bounded = true, radius = 20.dp, color = closeRippleColor),
                                         role = Role.Button,
-                                        onClickLabel = if (isEn) "Bookmark" else "बुकमार्क",
+                                        onClickLabel = if (isBookmarked) {
+                                            if (isEn) "Remove saved shloka" else "सहेजा श्लोक हटाएँ"
+                                        } else {
+                                            if (isEn) "Save shloka" else "श्लोक सहेजें"
+                                        },
                                         onClick = onToggleBookmark
                                     ),
                                 contentAlignment = Alignment.Center
@@ -160,7 +168,11 @@ fun ShlokaDetailDialog(
                                     painter = painterResource(
                                         if (isBookmarked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
                                     ),
-                                    contentDescription = if (isEn) "Bookmark" else "बुकमार्क",
+                                    contentDescription = if (isBookmarked) {
+                                        if (isEn) "Remove saved shloka" else "सहेजा श्लोक हटाएँ"
+                                    } else {
+                                        if (isEn) "Save shloka" else "श्लोक सहेजें"
+                                    },
                                     tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp)
                                 )
