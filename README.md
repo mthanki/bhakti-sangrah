@@ -16,7 +16,7 @@
 ## Features
 - **Completely offline:** Every text, dictionary entry, and vector illustration ships inside the APK (0 network or storage permissions).
 - **Hanuman Chalisa & Bajrang Baan** in continuous traditional printed-page Devanagari with stanza dividers and offline TTS read-along.
-- **Puranas (4-language literal translations — Sanskrit, Hindi, Gujarati, English):** Vishnu Purana, Garuda Purana, Agni Purana, Bhagavata Purana, Matsya Purana *(more in progress — AI-assisted translations are clearly labeled "Machine translation (AI)")*.
+- **Puranas (4-language literal translations — Sanskrit, Hindi, Gujarati, English):** Vishnu Purana, Garuda Purana, Agni Purana, Bhagavata Purana, Matsya Purana, Kurma Purana — **6 / 13 complete (58,071 shlokas)** *(more in progress — AI-assisted translations are clearly labeled "Machine translation (AI)")*.
 - **Tap any shloka** for an offline Monier-Williams (1899) Sanskrit dictionary popup.
 - **UI language toggle (`EN` / `हिं`)**, bookmarks & reading progress (except Hanuman Chalisa & Bajrang Baan), and pure vector artwork (0 raster images).
 - **Offline Android TTS** starting from the visible shloka/paragraph.

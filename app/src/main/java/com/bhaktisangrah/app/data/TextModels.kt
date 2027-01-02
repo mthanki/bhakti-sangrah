@@ -245,18 +245,12 @@ data class PuranaHubEntry(
     val titleEn: String,
     val descHi: String = "",
     val descEn: String = "",
-    val hasWilsonEn: Boolean = false,
     val hasFourLang: Boolean = false,
-    val englishIndexFile: String = "",
-    val englishTabLabel: String = "",
     val booksCount: Int = 0,
     val chaptersCount: Int = 0,
     val shlokasCount: Int = 0,
     val indexFile: String
 ) {
-    val hasEnglish: Boolean
-        get() = englishIndexFile.isNotBlank() || hasWilsonEn
-
     /** True only when full 4-language (SA/HI/EN/GU) inline translations are verified complete. */
     val isFourLangComplete: Boolean
         get() = hasFourLang || id in COMPLETED_FOUR_LANG_IDS
@@ -267,7 +261,8 @@ data class PuranaHubEntry(
             "garuda",
             "agni",
             "bhagavata",
-            "matsya"
+            "matsya",
+            "kurma"
         )
     }
 }
@@ -277,7 +272,6 @@ data class SanskritPuranaIndex(
     val id: String,
     val titleHi: String,
     val titleEn: String,
-    val hasWilsonEn: Boolean = false,
     val attributionEn: String = "",
     val attributionHi: String = "",
     val totalChapters: Int = 0,

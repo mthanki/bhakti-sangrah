@@ -13,8 +13,8 @@ android {
         applicationId = "com.bhaktisangrah.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 31
-        versionName = "2.5.0"
+        versionCode = 32
+        versionName = "2.6.0"
     }
 
     buildTypes {

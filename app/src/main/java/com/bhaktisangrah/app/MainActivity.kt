@@ -35,10 +35,7 @@ import com.bhaktisangrah.app.data.MbhEnParvaSummary
 import com.bhaktisangrah.app.data.MbhParva
 import com.bhaktisangrah.app.data.MbhParvaSummary
 import com.bhaktisangrah.app.data.PreferencesStore
-import com.bhaktisangrah.app.data.PuranaBook
-import com.bhaktisangrah.app.data.PuranaBookSummary
 import com.bhaktisangrah.app.data.PuranaHubEntry
-import com.bhaktisangrah.app.data.PuranaIndex
 import com.bhaktisangrah.app.data.SacredText
 import com.bhaktisangrah.app.data.SanskritDictionary
 import com.bhaktisangrah.app.data.SanskritPuranaBook
@@ -57,10 +54,7 @@ import com.bhaktisangrah.app.ui.screens.MbhEnReaderScreen
 import com.bhaktisangrah.app.ui.screens.MbhEnSectionsScreen
 import com.bhaktisangrah.app.ui.screens.MbhParvasScreen
 import com.bhaktisangrah.app.ui.screens.MbhReaderScreen
-import com.bhaktisangrah.app.ui.screens.PuranaBooksScreen
-import com.bhaktisangrah.app.ui.screens.PuranaChaptersScreen
 import com.bhaktisangrah.app.ui.screens.PuranaHubScreen
-import com.bhaktisangrah.app.ui.screens.PuranaReaderScreen
 import com.bhaktisangrah.app.ui.screens.ReaderScreen
 import com.bhaktisangrah.app.ui.screens.SanskritPuranaBooksScreen
 import com.bhaktisangrah.app.ui.screens.SanskritPuranaChaptersScreen
@@ -94,21 +88,6 @@ private sealed interface AppScreen {
         val chapterIndex: Int,
         val initialItemIndex: Int = 0
     ) : AppScreen
-    data class PuranaEnBooks(val entry: PuranaHubEntry, val enIndex: PuranaIndex) : AppScreen
-    data class PuranaEnChapters(
-        val entry: PuranaHubEntry,
-        val enIndex: PuranaIndex,
-        val bookSummary: PuranaBookSummary,
-        val book: PuranaBook
-    ) : AppScreen
-    data class PuranaEnReader(
-        val entry: PuranaHubEntry,
-        val enIndex: PuranaIndex,
-        val bookSummary: PuranaBookSummary,
-        val book: PuranaBook,
-        val chapterIndex: Int,
-        val initialItemIndex: Int = 0
-    ) : AppScreen
 }
 
 class MainActivity : ComponentActivity() {
@@ -128,10 +107,6 @@ class MainActivity : ComponentActivity() {
         val gitaCache = mutableMapOf<Int, GitaChapter>()
         var lastMbhParva: MbhParva? = null
         var lastMbhEnParva: MbhEnParva? = null
-        var lastPuranaEnIndexKey: String? = null
-        var lastPuranaEnIndex: PuranaIndex? = null
-        var lastPuranaBookKey: String? = null
-        var lastPuranaBook: PuranaBook? = null
         var lastSanskritPuranaIndex: SanskritPuranaIndex? = null
         var lastSanskritPuranaBookKey: String? = null
         var lastSanskritPuranaBook: SanskritPuranaBook? = null
@@ -152,25 +127,6 @@ class MainActivity : ComponentActivity() {
             val cached = lastMbhEnParva
             if (cached != null && cached.p == summary.parva) return cached
             return repository.loadMbhEnParva(summary.assetFile).also { lastMbhEnParva = it }
-        }
-
-        fun getPuranaEnIndex(entry: PuranaHubEntry): PuranaIndex {
-            val file = entry.englishIndexFile.ifBlank { "texts/vishnu_purana/index.json" }
-            val cached = lastPuranaEnIndex
-            if (cached != null && lastPuranaEnIndexKey == file) return cached
-            return repository.loadPuranaIndex(file).also {
-                lastPuranaEnIndexKey = file
-                lastPuranaEnIndex = it
-            }
-        }
-
-        fun getPuranaEnBook(summary: PuranaBookSummary): PuranaBook {
-            val cached = lastPuranaBook
-            if (cached != null && lastPuranaBookKey == summary.assetFile) return cached
-            return repository.loadPuranaBook(summary.assetFile).also {
-                lastPuranaBookKey = summary.assetFile
-                lastPuranaBook = it
-            }
         }
 
         fun getSanskritPuranaIndex(entry: PuranaHubEntry): SanskritPuranaIndex {
@@ -215,8 +171,7 @@ class MainActivity : ComponentActivity() {
                 screen is AppScreen.GitaReader ||
                 screen is AppScreen.MbhReader ||
                 screen is AppScreen.MbhEnReader ||
-                screen is AppScreen.SanskritPuranaReader ||
-                screen is AppScreen.PuranaEnReader
+                screen is AppScreen.SanskritPuranaReader
 
             DisposableEffect(isReading, prefs.keepScreenOn) {
                 if (isReading && prefs.keepScreenOn) {
@@ -240,12 +195,6 @@ class MainActivity : ComponentActivity() {
                         else AppScreen.SanskritPuranaBooks(cur.entry, cur.index)
                     }
                     is AppScreen.SanskritPuranaBooks -> AppScreen.PuranaHub
-                    is AppScreen.PuranaEnReader -> AppScreen.PuranaEnChapters(cur.entry, cur.enIndex, cur.bookSummary, cur.book)
-                    is AppScreen.PuranaEnChapters -> {
-                        if (cur.enIndex.books.size == 1) AppScreen.PuranaHub
-                        else AppScreen.PuranaEnBooks(cur.entry, cur.enIndex)
-                    }
-                    is AppScreen.PuranaEnBooks -> AppScreen.PuranaHub
                     is AppScreen.PuranaHub -> AppScreen.Home
                     else -> AppScreen.Home
                 }
@@ -338,11 +287,14 @@ class MainActivity : ComponentActivity() {
                         }
                         "purana_en" -> {
                             val pe = puranaHubCatalog.puranas.firstOrNull { it.id == bm.puranaId } ?: return
-                            val idx = getPuranaEnIndex(pe)
-                            val bs = idx.books.firstOrNull { it.book == bm.parvaOrBook } ?: idx.books.firstOrNull() ?: return
-                            val b = getPuranaEnBook(bs)
-                            val ci = bm.chapterIndex.coerceIn(0, (b.ch.lastIndex).coerceAtLeast(0))
-                            screen = AppScreen.PuranaEnReader(pe, idx, bs, b, ci, bm.itemIndex)
+                            val idx = getSanskritPuranaIndex(pe)
+                            screen = if (idx.books.size == 1) {
+                                val fb = idx.books.first()
+                                AppScreen.SanskritPuranaChapters(pe, idx, fb, getSanskritPuranaBook(fb))
+                            } else {
+                                AppScreen.SanskritPuranaBooks(pe, idx)
+                            }
+                            showMessage(if (isEn) "Opened Sanskrit edition." else "संस्कृत संस्करण खोला गया।")
                         }
                     }
                 } catch (_: Exception) {
@@ -541,18 +493,6 @@ class MainActivity : ComponentActivity() {
                         )
 
                         is AppScreen.SanskritPuranaBooks -> {
-                            val enLabel = current.entry.englishTabLabel.ifBlank { "English" }
-                            val switchToEn: (() -> Unit)? = if (current.entry.hasEnglish) {
-                                {
-                                    val enIdx = getPuranaEnIndex(current.entry)
-                                    screen = if (enIdx.books.size == 1) {
-                                        val fb = enIdx.books.first()
-                                        AppScreen.PuranaEnChapters(current.entry, enIdx, fb, getPuranaEnBook(fb))
-                                    } else {
-                                        AppScreen.PuranaEnBooks(current.entry, enIdx)
-                                    }
-                                }
-                            } else null
                             SanskritPuranaBooksScreen(
                                 puranaId = current.entry.id,
                                 puranaIndex = current.index,
@@ -564,8 +504,6 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onResumeBookmark = ::openBookmark,
                                 onOpenBookmarks = { showBookmarks = true },
-                                englishTabLabel = enLabel,
-                                onSwitchToEnglish = switchToEn,
                                 onToggleLanguage = { setLanguage(prefs.language.toggled()) },
                                 onOpenSettings = { showSettings = true },
                                 onToggleDarkMode = ::toggleDarkMode
@@ -573,18 +511,6 @@ class MainActivity : ComponentActivity() {
                         }
 
                         is AppScreen.SanskritPuranaChapters -> {
-                            val enLabel = current.entry.englishTabLabel.ifBlank { "English" }
-                            val switchToEn: (() -> Unit)? = if (current.index.books.size == 1 && current.entry.hasEnglish) {
-                                {
-                                    val enIdx = getPuranaEnIndex(current.entry)
-                                    screen = if (enIdx.books.size == 1) {
-                                        val fb = enIdx.books.first()
-                                        AppScreen.PuranaEnChapters(current.entry, enIdx, fb, getPuranaEnBook(fb))
-                                    } else {
-                                        AppScreen.PuranaEnBooks(current.entry, enIdx)
-                                    }
-                                }
-                            } else null
                             SanskritPuranaChaptersScreen(
                                 puranaId = current.entry.id,
                                 puranaTitle = if (isEn) current.index.titleEn else current.index.titleHi,
@@ -605,8 +531,6 @@ class MainActivity : ComponentActivity() {
                                 onResumeBookmark = ::openBookmark,
                                 onOpenBookmarks = { showBookmarks = true },
                                 showPuranaSavedShelf = current.index.books.size == 1,
-                                englishTabLabel = enLabel,
-                                onSwitchToEnglish = switchToEn,
                                 onToggleLanguage = { setLanguage(prefs.language.toggled()) },
                                 onOpenSettings = { showSettings = true },
                                 onToggleDarkMode = ::toggleDarkMode
@@ -639,95 +563,6 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             onBack = { screen = AppScreen.SanskritPuranaChapters(current.entry, current.index, current.bookSummary, current.book) },
-                            onToggleLanguage = { setLanguage(prefs.language.toggled()) },
-                            onOpenSettings = { showSettings = true },
-                            onOpenVoiceSettings = { showTtsSettings = true },
-                            onShowMessage = ::showMessage,
-                            onToggleDarkMode = ::toggleDarkMode
-                        )
-
-                        is AppScreen.PuranaEnBooks -> PuranaBooksScreen(
-                            puranaId = current.entry.id,
-                            puranaIndex = current.enIndex,
-                            bookmarkStore = bookmarkStore,
-                            prefs = prefs,
-                            onBack = { screen = AppScreen.PuranaHub },
-                            onSelectBook = { summary -> screen = AppScreen.PuranaEnChapters(current.entry, current.enIndex, summary, getPuranaEnBook(summary)) },
-                            onResumeBookmark = ::openBookmark,
-                            onOpenBookmarks = { showBookmarks = true },
-                            englishTabLabel = current.entry.englishTabLabel.ifBlank { "English" },
-                            onSwitchToSanskrit = {
-                                val saIdx = getSanskritPuranaIndex(current.entry)
-                                screen = if (saIdx.books.size == 1) {
-                                    val fb = saIdx.books.first()
-                                    AppScreen.SanskritPuranaChapters(current.entry, saIdx, fb, getSanskritPuranaBook(fb))
-                                } else {
-                                    AppScreen.SanskritPuranaBooks(current.entry, saIdx)
-                                }
-                            },
-                            onToggleLanguage = { setLanguage(prefs.language.toggled()) },
-                            onOpenSettings = { showSettings = true },
-                            onToggleDarkMode = ::toggleDarkMode
-                        )
-
-                        is AppScreen.PuranaEnChapters -> PuranaChaptersScreen(
-                            puranaId = current.entry.id,
-                            bookSummary = current.bookSummary,
-                            book = current.book,
-                            bookmarkStore = bookmarkStore,
-                            prefs = prefs,
-                            onBack = {
-                                screen = if (current.enIndex.books.size == 1) {
-                                    AppScreen.PuranaHub
-                                } else {
-                                    AppScreen.PuranaEnBooks(current.entry, current.enIndex)
-                                }
-                            },
-                            onSelectChapter = { chIdx -> screen = AppScreen.PuranaEnReader(current.entry, current.enIndex, current.bookSummary, current.book, chIdx) },
-                            onResumeBookmark = ::openBookmark,
-                            onOpenBookmarks = { showBookmarks = true },
-                            showPuranaSavedShelf = current.enIndex.books.size == 1,
-                            titleOverride = if (current.enIndex.books.size == 1) {
-                                if (isEn) current.enIndex.titleEn else current.enIndex.titleHi
-                            } else null,
-                            attributionOverride = if (current.enIndex.books.size == 1) {
-                                if (isEn) current.enIndex.attributionEn else current.enIndex.attributionHi
-                            } else null,
-                            englishTabLabel = current.entry.englishTabLabel.ifBlank { "English" },
-                            onSwitchToSanskrit = if (current.enIndex.books.size == 1) {
-                                {
-                                    val saIdx = getSanskritPuranaIndex(current.entry)
-                                    screen = if (saIdx.books.size == 1) {
-                                        val fb = saIdx.books.first()
-                                        AppScreen.SanskritPuranaChapters(current.entry, saIdx, fb, getSanskritPuranaBook(fb))
-                                    } else {
-                                        AppScreen.SanskritPuranaBooks(current.entry, saIdx)
-                                    }
-                                }
-                            } else null,
-                            onToggleLanguage = { setLanguage(prefs.language.toggled()) },
-                            onOpenSettings = { showSettings = true },
-                            onToggleDarkMode = ::toggleDarkMode
-                        )
-
-                        is AppScreen.PuranaEnReader -> PuranaReaderScreen(
-                            puranaId = current.entry.id,
-                            bookSummary = current.bookSummary,
-                            chapter = current.book.ch[current.chapterIndex],
-                            chapterIndex = current.chapterIndex,
-                            initialItemIndex = current.initialItemIndex,
-                            totalChapters = current.book.ch.size,
-                            attribution = if (isEn) current.enIndex.attributionEn else current.enIndex.attributionHi,
-                            ttsManager = ttsManager,
-                            bookmarkStore = bookmarkStore,
-                            prefs = prefs,
-                            onPrevChapter = {
-                                if (current.chapterIndex > 0) screen = AppScreen.PuranaEnReader(current.entry, current.enIndex, current.bookSummary, current.book, current.chapterIndex - 1)
-                            },
-                            onNextChapter = {
-                                if (current.chapterIndex < current.book.ch.size - 1) screen = AppScreen.PuranaEnReader(current.entry, current.enIndex, current.bookSummary, current.book, current.chapterIndex + 1)
-                            },
-                            onBack = { screen = AppScreen.PuranaEnChapters(current.entry, current.enIndex, current.bookSummary, current.book) },
                             onToggleLanguage = { setLanguage(prefs.language.toggled()) },
                             onOpenSettings = { showSettings = true },
                             onOpenVoiceSettings = { showTtsSettings = true },

@@ -110,7 +110,7 @@ class BookmarkStore(context: Context) {
 
     fun progressFor(trackKey: String): BookmarkEntry? = progressMap[trackKey]
 
-    /** Most recent reading progress across SA and PD EN editions for a Purana. */
+    /** Most recent reading progress for a Purana (prefers SA, falls back to legacy key if present). */
     fun latestProgressForPurana(puranaId: String): BookmarkEntry? {
         val sa = progressMap[puranaSaTrack(puranaId)]
         val en = progressMap[puranaEnTrack(puranaId)]
